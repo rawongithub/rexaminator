@@ -21,8 +21,8 @@ Open [the exam simulator](http://localhost:3000).
 ## Question bank
 
 `db/questions.yml` contains 107 questions targeting Ruby 4.1, including 49
-expression exercises. The SQL dump is archival.
-A fresh database loads the bank during setup. To extend an existing database, run
+expression exercises. A fresh database loads the bank during setup.
+To update the bank in an existing database, run
 
 ```sh
 bin/rails db:migrate db:seed
@@ -72,7 +72,7 @@ Keep the test database separate from development and production.
 Back up PostgreSQL and test the upgrade on a copy first. Keep your existing
 database.yml or set DATABASE_URL to the PostgreSQL connection URL. Run
 `RAILS_ENV=production bin/rails db:migrate` against the existing database.
-Do not reload the schema or the SQL dump over existing records. Old Rails 3
+Do not reload the schema over existing records. Old Rails 3
 sessions will be invalidated. Review any pending legacy delayed jobs before
 starting workers.
 
