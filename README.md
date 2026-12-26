@@ -1,5 +1,7 @@
 # Rexaminator
 
+![Ruby exam simulator – Test your Ruby skills.](doc/banner.png)
+
 Ruby practice exams built with Ruby 3.4.13 and Rails 8.1. The public interface
 and admin panel use server-rendered HTML, CSS and vanilla JavaScript.
 
