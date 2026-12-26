@@ -1,0 +1,1590 @@
+---
+categories:
+  Others: Questions that cannot be assign to any defined category.
+  Data Types: ''
+  Numbers: ''
+  Strings: ''
+  Arrays: ''
+  Hashes: ''
+  Ranges: ''
+  Symbols: ''
+  Keywords: ''
+  Objects: ''
+  Idioms: ''
+  Regexp: ''
+  Ruby 1.8: All questions specific for Ruby 1.8
+  Ruby 1.9: All questions specific for Ruby 1.9
+  Methods: ''
+  Variables: ''
+  Constants: ''
+  Operators: ''
+  Control Structures: ''
+  Iterators: ''
+  Procs: ''
+  Exceptions: ''
+questions:
+- key: ruby-001
+  categories:
+  - Data Types
+  - Numbers
+  body: Which class is a common ancestor of Integer, Float, Rational and Complex?
+  answers:
+  - body: "@Fixnum@"
+    correct: false
+  - body: "@Bignum@"
+    correct: false
+  - body: "@Numeric@"
+    correct: true
+  - body: "@BigDecimal@"
+    correct: false
+  comment:
+  previous_digest: 16ef9e98b90326f5903f806fa7f6ab29050f96e4b5e8de5709429dd3fbeed0ed
+- key: ruby-002
+  categories:
+  - Data Types
+  - Numbers
+  body: Which of the following are valid object of class Integer or one of its subclasses?
+  answers:
+  - body: "@-123@"
+    correct: true
+  - body: "@0xFF@"
+    correct: true
+  - body: "@123_456_789@"
+    correct: true
+  - body: "@123456789123456789123456789123456789@"
+    correct: true
+  comment:
+- key: ruby-003
+  categories:
+  - Data Types
+  - Numbers
+  body: Which of the following are valid floats?
+  answers:
+  - body: "@.123@"
+    correct: false
+  - body: "@123.45@"
+    correct: true
+  - body: "@2.01e10@"
+    correct: true
+  - body: '@"123.45"@'
+    correct: false
+  comment:
+- key: ruby-004
+  categories:
+  - Data Types
+  - Numbers
+  body: Which of the following expression will return _0_ (zero)?
+  answers:
+  - body: '@"0 + 2".to_i@'
+    correct: true
+  - body: "@4**(1/3)@"
+    correct: false
+  - body: "@nil.to_i@"
+    correct: true
+  - body: "@:zero.to_i@"
+    correct: false
+  comment:
+- key: ruby-005
+  categories:
+  - Keywords
+  body: Which of the following are Ruby keywords?
+  answers:
+  - body: "@undef@"
+    correct: true
+  - body: "@redo@"
+    correct: true
+  - body: "@abstract@"
+    correct: false
+  - body: "@super@"
+    correct: true
+  comment:
+- key: ruby-006
+  categories:
+  - Keywords
+  body: Which of the following are NOT Ruby keywords?
+  answers:
+  - body: "@alias@"
+    correct: false
+  - body: "@yield@"
+    correct: false
+  - body: "@defined?@"
+    correct: false
+  - body: "@include?@"
+    correct: true
+  comment:
+- key: ruby-007
+  categories:
+  - Strings
+  body: "We have given:\r\n@str = 'abcdef'@Which of the following will return the string _\"def\"_?"
+  answers:
+  - body: "@str[0,-3]@"
+    correct: false
+  - body: "@str[-3,3]@"
+    correct: true
+  - body: "@str[4,3]@"
+    correct: false
+  - body: "@str['def']@"
+    correct: true
+  comment:
+- key: ruby-008
+  categories:
+  - Strings
+  body: Given @str = "ruby"@, which expressions return the number of characters in the string?
+  answers:
+  - body: "@str.to_a.size@"
+    correct: false
+  - body: "@str.size@"
+    correct: true
+  - body: "@str.to_i@"
+    correct: false
+  - body: "@str.length@"
+    correct: true
+  comment:
+  previous_digest: 95af49dc8ab3976b5dd4d59c839995af45d865de1412331f8d9227a308dbf581
+- key: ruby-009
+  categories:
+  - Arrays
+  body: Which of the following will create this array? @[1,2,3,4,5]@
+  answers:
+  - body: "@[1,2,3,4,5]@"
+    correct: true
+  - body: "@Array.new(1,2,3,4,5)@"
+    correct: false
+  - body: "@Array.new(5){|a| a + 1 }@"
+    correct: true
+  - body: "@(1..5).to_a@"
+    correct: true
+  comment:
+- key: ruby-010
+  categories:
+  - Arrays
+  body: How can we create a new empty array?
+  answers:
+  - body: "@Array.new@"
+    correct: true
+  - body: "@nil.to_a@"
+    correct: true
+  - body: "@Array.new(0)@"
+    correct: true
+  - body: "@Array.new(nil)@"
+    correct: false
+  comment:
+- key: ruby-011
+  categories:
+  - Arrays
+  body: Which of the following will create this array? @[ "a", "b", "c" ]@
+  answers:
+  - body: '@"abc".to_a@'
+    correct: false
+  - body: "@%w[a b c]@"
+    correct: true
+  - body: '@["a"] + ["b"] + ["c"]@'
+    correct: true
+  - body: '@["a"] << ["b"] << ["c"]@'
+    correct: false
+  comment:
+- key: ruby-012
+  categories:
+  - Arrays
+  body: Which of the following will create this array of integers? @[1,2,3]@
+  answers:
+  - body: "@[1] << 2 << 3@"
+    correct: true
+  - body: "@[1,2,3,4,5] - [4,5]@"
+    correct: true
+  - body: "@[1,2,3,4] - 4@"
+    correct: false
+  - body: '@"1,2,3".split('','')@'
+    correct: false
+  comment:
+- key: ruby-013
+  categories:
+  - Data Types
+  - Ranges
+  body: Given @limit = (10...20)@, which expressions return @true@ in Ruby 3.4?
+  answers:
+  - body: "@15.member? limit@"
+    correct: false
+  - body: "@limit.member? 10@"
+    correct: true
+  - body: "@limit.include? 20@"
+    correct: false
+  - body: "@limit.size < 100@"
+    correct: true
+  comment:
+  previous_digest: d5809a7f41a5e9176ad8bb27c5ec6436345c3db95f8a964d07054abc79d1e87e
+- key: ruby-014
+  categories:
+  - Data Types
+  - Ranges
+  - Ruby 1.8
+  body: Which expressions involving ranges return @true@?
+  answers:
+  - body: "@(1..5) > (1...5)@"
+    correct: false
+  - body: "@(1..5).to_a.size == (1...5).to_s.length@"
+    correct: true
+  - body: "@(1...5).include? 4.99@"
+    correct: true
+  - body: '@("e".."g").include? "g"@'
+    correct: true
+  comment:
+  previous_digest: 46cd25cbe8b82990202f21b56c6c03978441a1929859eadd1c5e626d0b9d5c2e
+- key: ruby-015
+  categories:
+  - Data Types
+  - Symbols
+  body: Which of the following creates symbol _:thing_?
+  answers:
+  - body: '@"thing".intern@'
+    correct: true
+  - body: "@%w[t h i n g].to_sym@"
+    correct: false
+  - body: "@%s[thing]@"
+    correct: true
+  - body: '@Symbol.new("thing")@'
+    correct: false
+  comment:
+- key: ruby-016
+  categories:
+  - Objects
+  body: "We have given code @a = 1\r\nb = 1.0@ Which of the following will return _true_?"
+  answers:
+  - body: "@a == b@"
+    correct: true
+  - body: "@a.eql?(b)@"
+    correct: false
+  - body: "@a.equal?(b)@"
+    correct: false
+  - body: "@a.class == b.class@"
+    correct: false
+  comment:
+- key: ruby-017
+  categories:
+  - Objects
+  body: Which of the following will return _false_?
+  answers:
+  - body: "@123 == 123.0@"
+    correct: false
+  - body: "@(1...5) === 5@"
+    correct: true
+  - body: '@"abc" == :abc@'
+    correct: true
+  - body: "@(1..10) != 1@"
+    correct: false
+  comment:
+- key: ruby-018
+  categories:
+  - Objects
+  body: "What will be the output of the following code? \r\n@a = (1 <=> 2)\r\nb = (1 <=> 1.0)\r\nc = (b <=> a)\r\nputs c@"
+  answers:
+  - body: "@true@"
+    correct: false
+  - body: "@1@"
+    correct: true
+  - body: "@-1@"
+    correct: false
+  - body: "@false@"
+    correct: false
+  comment:
+- key: ruby-019
+  categories:
+  - Variables
+  body: "What will be the output of the following code?\r\n@class Abc\r\n  def x\r\n    \"method\"\r\n  end\r\n  def getx\r\n    puts x\r\n    x = \"variable\" if false\r\n    p x\r\n    x = \"variable\"\r\n    puts x\r\n  end\r\n  test = Abc.new\r\n  test.getx\r\nend@"
+  answers:
+  - body: No output - it is only class definition and it is not an executable ruby code.
+    correct: false
+  - body: "@method\r\nvariable\r\nvariable@"
+    correct: false
+  - body: "@nil\r\nnil\r\nvariable@"
+    correct: false
+  - body: "@method\r\nnil\r\nvariable@"
+    correct: true
+  comment:
+  previous_digest: 2cc420d291ed619bfd728ed443b457f8c5843dd13b663bb0c3cf4a24b4ba10c9
+- key: ruby-020
+  categories:
+  - Constants
+  body: "What does this code print before it stops, and which exception is raised?\r\n@class AssignConst\r\n  X = \"constant\" if false\r\n  def x\r\n    \"method\"\r\n  end\r\n  def getx\r\n    puts x\r\n    puts X\r\n    x = \"variable\" if false\r\n    puts x\r\n  end\r\nend\r\ntest = AssignConst.new\r\ntest.getx@"
+  answers:
+  - body: "@method\r\nnil\r\nnil@"
+    correct: false
+  - body: "@method@ followed by @NameError@ for @AssignConst::X@"
+    correct: true
+  - body: "@nil\r\nnil\r\nnil@"
+    correct: false
+  - body: "@method\r\nnil\r\nmethod@"
+    correct: false
+  comment:
+  previous_digest: b739910391aebcdd221d3113f89a56c12b3d8f032852b01807052c7297b9e4bb
+- key: ruby-021
+  categories:
+  - Idioms
+  body: "What will be the output of the following code?\r\n@class Result\r\n  def values\r\n    a, b, c = false, nil, 5\r\n    a ||= 1\r\n    b ||= 2\r\n    c ||= 3\r\n    puts a, b, c\r\n  end\r\nend\r\ntest = Result.new\r\ntest.values@"
+  answers:
+  - body: "@1\r\n2\r\n3@"
+    correct: false
+  - body: "@1\r\n2\r\n5@"
+    correct: true
+  - body: "@false\r\n2\r\n5@"
+    correct: false
+  - body: "@false\r\nnil\r\n5@"
+    correct: false
+  comment:
+- key: ruby-022
+  categories:
+  - Variables
+  body: "Determine the value of the variable _a_ and _b_ after the execution of the following code.\r\n@a = 1, 2, 3\r\nb, = 1, 2, 3@"
+  answers:
+  - body: "@a = 1\r\nb=(1..3)@"
+    correct: false
+  - body: "@a = [1,2,3]\r\nb = 1@"
+    correct: true
+  - body: "@syntax error, unexpected ',', expecting '='@"
+    correct: false
+  - body: "@a = 1\r\nb = 1@"
+    correct: false
+  comment:
+- key: ruby-023
+  categories:
+  - Variables
+  body: "Determine the value of the variable _a_, _b_ and _c_ after the execution of the following code.\r\n@a, b, c = 1, 2, 3, 4@"
+  answers:
+  - body: "@a = 1\r\nb = 2\r\nc = [3, 4]@"
+    correct: false
+  - body: "@a = [1, 2]\r\nb = 3\r\nc = 4@"
+    correct: false
+  - body: "@a = 1\r\nb = 2\r\nc = 3@"
+    correct: true
+  - body: "@syntax error, unexpected 'nil=', expecting 'value='@"
+    correct: false
+  comment:
+- key: ruby-024
+  categories:
+  - Variables
+  body: "Determine the value of the variable _a_, _b_ and _c_ after the execution of the following code.\r\n@a, b, *c = 1, 2, 3, 4@"
+  answers:
+  - body: "@a = 1\r\nb = 2\r\nc = [3, 4]@"
+    correct: true
+  - body: "@a = [1]\r\nb = [2]\r\nc = [3, 4]@"
+    correct: false
+  - body: "@a = 1\r\nb = 2\r\nc = 4@"
+    correct: false
+  - body: "@syntax error, unexpected '*', expecting '='@"
+    correct: false
+  comment:
+- key: ruby-025
+  categories:
+  - Operators
+  body: "Determine the value of the variable _a_ and _b_ after the execution of the following code.\r\n@a = 10 - 5 - 2\r\nb = 2**2**3@"
+  answers:
+  - body: "@a = 3\r\nb = 64@"
+    correct: false
+  - body: "@a = 7\r\nb = 256@"
+    correct: false
+  - body: "@a = 3\r\nb = 256@"
+    correct: true
+  - body: "@a = 7\r\nb = 64@"
+    correct: false
+  comment:
+- key: ruby-026
+  categories:
+  - Control Structures
+  body: "What will be the output of the following code?\r\n@str = 'abc'\r\na = 1\r\nb = 2\r\na = str.reverse if str.size > 3\r\nb = (str.reverse if str.size > 3)\r\np a\r\np b@"
+  answers:
+  - body: "1\r\n2"
+    correct: false
+  - body: "nil\r\nnil"
+    correct: false
+  - body: "nil\r\n2"
+    correct: false
+  - body: "1\r\nnil"
+    correct: true
+  comment:
+  previous_digest: 54d70fa24977caf807fae7ca012eea20e4234ba48c6466df76786a2ab11f4fde
+- key: ruby-027
+  categories:
+  - Control Structures
+  body: "What will be the output of the following code?\r\n@x = 0\r\nstr = 'abc'\r\nstr = case\r\n        when x == 1 then 1\r\n        when x == 2 then 2\r\n        when x == 3 then 3\r\n        end\r\np str@"
+  answers:
+  - body: '0'
+    correct: false
+  - body: nil
+    correct: true
+  - body: abc
+    correct: false
+  - body: 'false'
+    correct: false
+  comment:
+  previous_digest: 3682b620195ecdb10b6986fe9ffe08033265aac0a544f26fce7bf85eab4a707e
+- key: ruby-028
+  categories:
+  - Control Structures
+  body: "What will be the output of the following code?\r\n@x = 0\r\ny = 0\r\ny = case\r\n    when x = 1 then x\r\n    when x > 0 then x\r\n    when x     then x\r\n    end\r\nputs y\r\nputs x@"
+  answers:
+  - body: "0\r\n1"
+    correct: false
+  - body: "0\r\n0"
+    correct: false
+  - body: "1\r\n0"
+    correct: false
+  - body: "1\r\n1"
+    correct: true
+  comment:
+- key: ruby-029
+  categories:
+  - Ranges
+  - Control Structures
+  body: "What will be the output of the following code?\r\n@def safe?(level)\r\n  case level\r\n  when (0...50), 'low' then false\r\n  when (50..100), 'high' then true\r\n  else 'hmm'\r\n  end\r\nend\r\nputs safe?(10)\r\nputs safe?('high')\r\nputs safe?(50)@"
+  answers:
+  - body: "false\r\ntrue\r\ntrue"
+    correct: true
+  - body: "false\r\ntrue\r\n\"hmm\""
+    correct: false
+  - body: "false\r\ntrue\r\nfalse"
+    correct: false
+  - body: syntax error, unexpected ',', expecting kEND
+    correct: false
+  comment:
+- key: ruby-030
+  categories:
+  - Arrays
+  - Control Structures
+  body: "Determine the value of the variable _a_ after the execution of the following code.\r\n@a = [1,2,3]\r\na.pop until a.empty?\r\na.push(4) while a.empty?@"
+  answers:
+  - body: "[1,2,3]"
+    correct: false
+  - body: "<notextile>[4]</notextile>"
+    correct: true
+  - body: "[1,2,3,4]"
+    correct: false
+  - body: "<notextile>[1]</notextile>"
+    correct: false
+  comment:
+- key: ruby-031
+  categories:
+  - Numbers
+  body: "Determine the value of the variable a and b after the execution of the following code.\r\n@a = 15 - 5 - 6\r\nb = 100 / 10 / 2@"
+  answers:
+  - body: "a = 16\r\nb = 20"
+    correct: false
+  - body: "a = 4\r\nb = 5"
+    correct: true
+  - body: "a = 4\r\nb = 20"
+    correct: false
+  - body: "a = 16\r\nb = 5"
+    correct: false
+  comment:
+- key: ruby-032
+  categories:
+  - Data Types
+  - Strings
+  - Symbols
+  - Ruby 1.9
+  body: Which expressions involving symbols return @true@?
+  answers:
+  - body: '@:abc == "abc"@'
+    correct: false
+  - body: "@:abc.length == 3@"
+    correct: true
+  - body: "@:abc.object_id == :abc.object_id@"
+    correct: true
+  - body: "@true.to_sym == true@"
+    correct: false
+  comment:
+  previous_digest: ecf2d7a04e82f9c3a9cd3d70b35135f7d6e7ac3aaf4e6d204aaf1189d09d7f59
+- key: ruby-033
+  categories:
+  - Data Types
+  - Operators
+  body: Which logical AND expressions return a truthy value (any value except @false@ or @nil@)?
+  answers:
+  - body: true and 'false'
+    correct: true
+  - body: "'abc' && 123"
+    correct: true
+  - body: nil and 123
+    correct: false
+  - body: false && nil
+    correct: false
+  comment:
+  previous_digest: 674b8908c741e6ed7a9a2e836716c2179477887370b8baa8aa3c456dc58c0872
+- key: ruby-034
+  categories:
+  - Data Types
+  - Operators
+  body: Which negated expressions return @true@?
+  answers:
+  - body: not false
+    correct: true
+  - body: "!  (1 == 2)"
+    correct: true
+  - body: "! true"
+    correct: false
+  - body: not  (1 > 2)
+    correct: true
+  comment:
+  previous_digest: b4fd6f2fd07f46d61218e7e7945043f83c68ea5283016e2b4e4aeecb47ced35d
+- key: ruby-035
+  categories:
+  - Data Types
+  - Operators
+  body: Which logical OR expressions return @true@?
+  answers:
+  - body: "(1 == 2) or (1 == 1)"
+    correct: true
+  - body: false || false
+    correct: false
+  - body: "(1 == 2) || (1 >2)"
+    correct: false
+  - body: true || false
+    correct: true
+  comment:
+  previous_digest: 560bd6cc72754db8c03f2b4193c1306696c2318d08f7732264bd1eed8507aafd
+- key: ruby-036
+  categories:
+  - Variables
+  body: "Determine the value of the variable _a_, _b_ and _c_ after the execution of the following code.\r\n@a, b, *c = 1, 2@"
+  answers:
+  - body: "@a = 1\r\nb = 2\r\nc = nil@"
+    correct: false
+  - body: "@a = 1\r\nb = 2\r\nc = []@"
+    correct: true
+  - body: "@a = 1\r\nb = 2\r\nc = [\"\"]@"
+    correct: false
+  - body: "@undefined local variable or method 'c' for main:Object@"
+    correct: false
+  comment:
+- key: ruby-037
+  categories:
+  - Objects
+  body: "What will be the output of the following code?\r\n<pre><code>class Exam\r\n  attr_reader :questions_count, :subject\r\n  def initialize(qc = 10)\r\n    @questions_count = qc\r\n    @subject = 'General'\r\n  end\r\nend\r\nclass RubyExam < Exam\r\n  def initialize(qc)\r\n    super\r\n    @subject = 'Ruby'\r\n  end\r\nend\r\nclass OtherExam < Exam\r\n  def initialize(qc, sub)\r\n    super()\r\n    @subject = sub\r\n  end\r\nend\r\ne1 = RubyExam.new(15)\r\ne2 = OtherExam.new(20, 'Python')\r\nputs e1.subject\r\nputs e1.questions_count\r\nputs e2.subject\r\nputs e2.questions_count</code></pre>"
+  answers:
+  - body: "@Ruby\r\n15\r\nGeneral\r\n10@"
+    correct: false
+  - body: "@Ruby\r\n10\r\nPython\r\n10@"
+    correct: false
+  - body: "@Ruby\r\n15\r\nGeneral\r\n20@"
+    correct: false
+  - body: "@Ruby\r\n15\r\nPython\r\n10@"
+    correct: true
+  comment:
+- key: ruby-038
+  categories:
+  - Data Types
+  body: Which expressions about the classes of boolean values return @true@?
+  answers:
+  - body: "@true.class == Boolean@"
+    correct: false
+  - body: "@true.is_a? Boolean@"
+    correct: false
+  - body: "@false.class == FalseClass@"
+    correct: true
+  - body: "@false.class.superclass == Object@"
+    correct: true
+  comment: There is no Boolean class in Ruby.
+  previous_digest: '03256035824ffa634bce66ad10ebad257ab2ed15a31ab94968826dcbb5a40fd5'
+- key: ruby-039
+  categories:
+  - Data Types
+  body: Which expressions about @nil@ and its class return @true@?
+  answers:
+  - body: "@nil.class == NilClass@"
+    correct: true
+  - body: "@nil.is_a? Object@"
+    correct: true
+  - body: "@nil.class == nil@"
+    correct: false
+  - body: "@nil.superclass == BasicObject@"
+    correct: false
+  comment:
+  previous_digest: 6f680bf35660518f6c2a190c2f66c3b9907aeacecfc71649a5759bfaf250b6a9
+- key: ruby-040
+  categories:
+  - Data Types
+  - Ranges
+  body: "We have given code\r\n@range = (0..9)@Which of the following will return _false_?"
+  answers:
+  - body: "@5.member? range@"
+    correct: false
+  - body: "@range.member? 9@"
+    correct: false
+  - body: '@range.include? "5"@'
+    correct: true
+  - body: "@range == (0...10)@"
+    correct: true
+  comment: There is no method 'member?' for 5:Fixnum (NoMethodError).
+- key: ruby-041
+  categories:
+  - Strings
+  - Variables
+  - Objects
+  body: "Determine the value of the variable a, b and c after the execution of the following code.\r\n@a = 'ruby'\r\nb = a\r\nb.reverse!\r\nc = b\r\nc.reverse!@"
+  answers:
+  - body: "a = 'ruby'\r\nb = 'ybur'\r\nc = 'ruby'"
+    correct: false
+  - body: "a = 'ruby'\r\nb = 'ruby'\r\nc = 'ruby'"
+    correct: true
+  - body: "a = 'ruby'\r\nb = 'ybur'\r\nc = 'ybur'"
+    correct: false
+  - body: "a = 'ybur'\r\nb = 'ybur'\r\nc = 'ybur'"
+    correct: false
+  comment:
+  previous_digest: b1d7fb0e8331f85765c3657110e58b20312c8803d75c0ee9748f6a228a2dc677
+- key: ruby-042
+  categories:
+  - Procs
+  body: "What will be the output of the following code in each of given cases <em>a, b, c, d</em>?\r\n\r\n@love = Proc.new do |a,b|\r\n  b.reverse!\r\n  puts \"#{a} loves #{b}\"\r\nend@\r\n\r\na)\r\n\r\n@love.call('programmer', 'ybur')@\r\n\r\nb)\r\n\r\n@love.call('programmer', nil)@  \r\n\r\nc)\r\n\r\n@love.call('programmer')@\r\n\r\nd)\r\n\r\n@love.call('programmer', 'ybur', 'avaj')@"
+  answers:
+  - body: "a) programmer loves ruby\r\nb) programmer loves\r\nc) programmer loves\r\nd) programmer loves ruby"
+    correct: false
+  - body: "a) programmer loves ruby\r\nb) <i>undefined method `reverse!' for nil:NilClass (NoMethodError)</i>\r\nc) <i>undefined method `reverse!' for nil:NilClass (NoMethodError)</i>\r\nd) programmer loves ruby"
+    correct: true
+  - body: "a) programmer loves ruby\r\nb) <i>undefined method `reverse!' for nil:NilClass (NoMethodError)</i>\r\nc) <i>wrong number of arguments (1 for 2) (ArgumentError)</i>\r\nd) <i>wrong number of arguments (3 for 2) (ArgumentError)</i>"
+    correct: false
+  - body: "a) programmer loves ruby\r\nb) programmer loves\r\nc) <i>wrong number of arguments (1 for 2) (ArgumentError)</i>\r\nd) <i>wrong number of arguments (3 for 2) (ArgumentError)</i>"
+    correct: false
+  comment:
+- key: ruby-043
+  categories:
+  - Procs
+  body: "What will be the output of the following code in each of given cases <em>a, b, c, d</em>?\r\n\r\n@friendship = lambda do |a,b|\r\n  return \"#{a} likes nobody\" if b.nil?\r\n  \"#{a} likes #{b}\"\r\nend@\r\n\r\na)\r\n\r\n@puts friendship.call('cat', 'dog')@\r\n\r\nb)\r\n\r\n@puts friendship.call('cat', nil)@  \r\n\r\nc)\r\n\r\n@puts friendship.call('cat')@\r\n\r\nd)\r\n\r\n@puts friendship.call('cat', 'dog', 'mouse')@"
+  answers:
+  - body: "a) cat likes dog\r\nb) cat likes nobody\r\nc) <i>wrong number of arguments (1 for 2) (ArgumentError)</i>\r\nd) <i>wrong number of arguments (3 for 2) (ArgumentError)</i>"
+    correct: true
+  - body: "a) cat likes dog\r\nb) <i>wrong number of arguments (1 for 2) (ArgumentError)</i>\r\nc) <i>wrong number of arguments (1 for 2) (ArgumentError)</i>\r\nd) <i>wrong number of arguments (3 for 2) (ArgumentError)</i>"
+    correct: false
+  - body: "a) cat likes dog\r\nb) cat likes nobody\r\nc) cat likes nobody\r\nd) cat likes dog"
+    correct: false
+  - body: "a) cat likes dog\r\nb) cat likes nobody\r\nc) <i>wrong number of arguments (1 for 2) (ArgumentError)</i>\r\nd) cat likes dog"
+    correct: false
+  comment:
+- key: ruby-044
+  categories:
+  - Procs
+  body: "What will be the output of the following code?\r\n\r\n@def job1\r\n  describe = Proc.new{ return \"task1\"}\r\n  describe.call\r\n  return \"completed\"\r\nend\r\ndef job2\r\n  describe = lambda{ return \"task2\"}\r\n  describe.call\r\n  return \"completed\"\r\nend\r\nputs job1\r\nputs job2@"
+  answers:
+  - body: "completed\r\ncompleted"
+    correct: false
+  - body: "completed\r\ntask2"
+    correct: false
+  - body: "task1\r\ntask2"
+    correct: false
+  - body: "task1\r\ncompleted"
+    correct: true
+  comment:
+  previous_digest: 32b950074e0f8f425a5ac6923274757846d7e3f9eb85c6f6da38c827c2ec76bd
+- key: ruby-045
+  categories:
+  - Constants
+  - Objects
+  body: "What will be the output of the following code?\r\n@POWER = 100\r\nclass Machine1\r\n  POWER = 50\r\n  def power\r\n    POWER\r\n  end\r\nend\r\nclass Machine2 < Machine1\r\n  POWER = 25\r\nend\r\nm1 = Machine1.new\r\nm2 = Machine2.new\r\nputs m1.power\r\nputs m2.power@"
+  answers:
+  - body: "@100\r\n100@"
+    correct: false
+  - body: "@50\r\n25@"
+    correct: false
+  - body: "@50\r\n100@"
+    correct: false
+  - body: "@50\r\n50@"
+    correct: true
+  comment:
+- key: ruby-046
+  categories:
+  - Objects
+  body: "What does the following code print after calling @set_x@?\r\n\r\n<pre><code>class Calc\r\n  attr_accessor :x\r\n  def initialize(x)\r\n    @x = x\r\n  end\r\n  def set_x(new_x)\r\n    x = new_x\r\n  end\r\n  def get_x\r\n    x\r\n  end\r\nend\r\n\r\nc = Calc.new(1)\r\nc.set_x(5)\r\np c.get_x\r\np c.x</code></pre>"
+  answers:
+  - body: "5\r\n5"
+    correct: false
+  - body: "5\r\n1"
+    correct: false
+  - body: "1\r\n5"
+    correct: false
+  - body: "1\r\n1"
+    correct: true
+  comment:
+  previous_digest: 3caf0ceefe388c1f610a16e24450834d88101002f41cb521e677c7af3c87a66f
+- key: ruby-047
+  categories:
+  - Constants
+  - Objects
+  body: "What will be the output of the following code?\r\n@Keys = 101\r\nclass Keyboard\r\n  Keys = 102\r\n  def keys\r\n    Keys\r\n  end\r\n  class Nested\r\n    def keys\r\n      Keys\r\n    end\r\n  end\r\nend\r\nclass External < Keyboard\r\n  def keys\r\n    Keys\r\n  end\r\nend\r\nk1 = Keyboard::Nested.new\r\nk2 = External.new\r\nputs k1.keys\r\nputs k2.keys@"
+  answers:
+  - body: "@102\r\n102@"
+    correct: true
+  - body: "@102\r\n101@"
+    correct: false
+  - body: "@101\r\n101@"
+    correct: false
+  - body: "@102\r\nnil@"
+    correct: false
+  comment:
+- key: ruby-048
+  categories:
+  - Exceptions
+  body: "What will be the output of the following code?\r\n@def check\r\n  begin\r\n    puts \"open\"\r\n    fail \"mess!\"\r\n  rescue Exception => e\r\n    puts e\r\n    puts \"clean\"\r\n  ensure\r\n    puts \"close\"\r\n  end\r\nend\r\ncheck@"
+  answers:
+  - body: "@open\r\nnil\r\nclean\r\nclose@"
+    correct: false
+  - body: "@open\r\nclose@"
+    correct: false
+  - body: "@open\r\n#<RuntimeError: mess!>\r\nclean\r\nclose@"
+    correct: false
+  - body: "@open\r\nmess!\r\nclean\r\nclose@"
+    correct: true
+  comment:
+- key: ruby-049
+  categories:
+  - Exceptions
+  body: "What will be the output of the following code?\r\n@begin\r\n  a = 3 / 0\r\n  b = a\r\nrescue Exception => e\r\n  a = 2\r\nensure\r\n  a = 1\r\nend\r\np a\r\np b@"
+  answers:
+  - body: "@1\r\nnil@"
+    correct: true
+  - body: "@2\r\n2@"
+    correct: false
+  - body: "@1\r\n2@"
+    correct: false
+  - body: "@2\r\nnil@"
+    correct: false
+  comment:
+- key: ruby-050
+  categories:
+  - Variables
+  body: What kind of variable is <em>Author</em> or <em>AUTHOR</em>?
+  answers:
+  - body: constant
+    correct: true
+  - body: global
+    correct: false
+  - body: local
+    correct: false
+  - body: class
+    correct: false
+  comment:
+- key: ruby-051
+  categories:
+  - Variables
+  body: What kind of variable is <em>@@x</em>?
+  answers:
+  - body: global
+    correct: false
+  - body: constant
+    correct: false
+  - body: class
+    correct: true
+  - body: instance
+    correct: false
+  comment:
+- key: ruby-052
+  categories:
+  - Variables
+  body: What kind of variable is <em>$counter</em>?
+  answers:
+  - body: local
+    correct: false
+  - body: global
+    correct: true
+  - body: class
+    correct: false
+  - body: instance
+    correct: false
+  comment:
+- key: ruby-053
+  categories:
+  - Variables
+  body: What kind of variable is <em>@client</em>?
+  answers:
+  - body: local
+    correct: false
+  - body: global
+    correct: false
+  - body: instance
+    correct: true
+  - body: class
+    correct: false
+  comment:
+- key: ruby-054
+  categories:
+  - Arrays
+  body: We have given code @items = %w(book table lamp)@ Which of the following will return <em>"table"</em>?
+  answers:
+  - body: "@items.reverse[-1]@"
+    correct: false
+  - body: "@items.sort[2]@"
+    correct: true
+  - body: "@items.pop.last@"
+    correct: false
+  - body: "@items[-2]@"
+    correct: true
+  comment:
+- key: ruby-055
+  categories:
+  - Arrays
+  body: We have given code @animals = [:dog, :cat, :mouse]@ Which of the following will return <em>:dog</em>?
+  answers:
+  - body: "@animals.first@"
+    correct: true
+  - body: "@animals[1]@"
+    correct: false
+  - body: "@animals[0]@"
+    correct: true
+  - body: "@animals.zero@"
+    correct: false
+  comment:
+- key: ruby-056
+  categories:
+  - Arrays
+  body: "What will be the output of the following code? \r\n@materials = ['paper', 'gum', 'metal', 'wood']\r\nputs materials[0,2].inspect@"
+  answers:
+  - body: '@["paper", "gum"]@'
+    correct: true
+  - body: "@\"paper\"\r\n\"gum\"\r\n\"metal\"@"
+    correct: false
+  - body: "@\"paper\"\r\n\"gum\"@"
+    correct: false
+  - body: '@["paper", "gum", "metal"]@'
+    correct: false
+  comment:
+  previous_digest: f4a7946253f7fe80fc8cd30df9d107ec73b2ae9de17b4ad452352c2d0ffbd333
+- key: ruby-057
+  categories:
+  - Arrays
+  body: "What will be the output of the following code? \r\n@data = [22, 43, 12, 7, 63, 8]\r\np data[-2, 4]@"
+  answers:
+  - body: "@[22, 43, 12, 7]@"
+    correct: false
+  - body: "@index out of range (RuntimeError)@"
+    correct: false
+  - body: "@[63, 8, 22, 43]@"
+    correct: false
+  - body: "@[63, 8]@"
+    correct: true
+  comment:
+- key: ruby-058
+  categories:
+  - Arrays
+  body: We have given code @set = [:a, :b, :c]@ Which of the following will return <em>nil</em>?
+  answers:
+  - body: "@set[-1]@"
+    correct: false
+  - body: "@set[2, -2]@"
+    correct: true
+  - body: "@set[3, 0]@"
+    correct: false
+  - body: "@set[4, 0]@"
+    correct: true
+  comment:
+- key: ruby-059
+  categories:
+  - Arrays
+  body: |-
+    What does this Ruby expression return?
+
+    @[1, [2, [3]], 4].flatten(1)@
+  answers:
+  - body: "@[1, 2, 3, 4]@"
+    correct: false
+  - body: "@[1, 2, [3], 4]@"
+    correct: true
+  - body: "@[1, [2, 3], 4]@"
+    correct: false
+  - body: "@[[1, 2], 3, 4]@"
+    correct: false
+  comment: A depth of 1 removes only the outermost layer of nested arrays.
+- key: ruby-060
+  categories:
+  - Arrays
+  body: |-
+    What does this Ruby expression return?
+
+    @[3, 1, 3, 2, 1].uniq@
+  answers:
+  - body: "@[1, 2, 3]@"
+    correct: false
+  - body: "@[2]@"
+    correct: false
+  - body: "@[3, 1, 2]@"
+    correct: true
+  - body: "@[3, 2, 1]@"
+    correct: false
+  comment: Each distinct value keeps the position of its first appearance.
+- key: ruby-061
+  categories:
+  - Hashes
+  body: |-
+    What does this Ruby expression return?
+
+    @{ user: { roles: [:guest, :editor] } }.dig(:user, :roles, 1)@
+  answers:
+  - body: "@:editor@"
+    correct: true
+  - body: "@:guest@"
+    correct: false
+  - body: "@nil@"
+    correct: false
+  - body: "@[:guest, :editor]@"
+    correct: false
+  comment: After following the two hash keys, dig reads index 1 of the roles array.
+- key: ruby-062
+  categories:
+  - Hashes
+  body: |-
+    What does this Ruby expression return?
+
+    @{ ready: false }.fetch(:ready, true)@
+  answers:
+  - body: "@true@"
+    correct: false
+  - body: "@nil@"
+    correct: false
+  - body: "@:ready@"
+    correct: false
+  - body: "@false@"
+    correct: true
+  comment: The default is used only when the key is missing. Here the key stores false.
+- key: ruby-063
+  categories:
+  - Strings
+  body: |-
+    What does this Ruby expression return?
+
+    @"ruby.rb.rb".delete_suffix(".rb")@
+  answers:
+  - body: '@"ruby"@'
+    correct: false
+  - body: '@"ruby.rb"@'
+    correct: true
+  - body: '@"ruby.rb.rb"@'
+    correct: false
+  - body: '@"ruby."@'
+    correct: false
+  comment: Only one matching suffix is removed from the end of the string.
+- key: ruby-064
+  categories:
+  - Strings
+  body: |-
+    What does this Ruby expression return?
+
+    @"red:green:blue".split(":", 2)@
+  answers:
+  - body: '@["red", "green:blue"]@'
+    correct: true
+  - body: '@["red", "green"]@'
+    correct: false
+  - body: '@["red:green", "blue"]@'
+    correct: false
+  - body: '@["red", "green", "blue"]@'
+    correct: false
+  comment: The limit is the maximum number of fields. The second field keeps the remaining text.
+- key: ruby-065
+  categories:
+  - Numbers
+  body: |-
+    What does this Ruby expression return?
+
+    @(-7).divmod(3)@
+  answers:
+  - body: "@[-2, -1]@"
+    correct: false
+  - body: "@[-3, -2]@"
+    correct: false
+  - body: "@[2, 1]@"
+    correct: false
+  - body: "@[-3, 2]@"
+    correct: true
+  comment: Floor division gives -3. Multiplying by 3 and adding 2 gives -7.
+- key: ruby-066
+  categories:
+  - Numbers
+  body: |-
+    What does this Ruby expression return?
+
+    @17.digits(2)@
+  answers:
+  - body: "@[1, 7]@"
+    correct: false
+  - body: "@[1, 0, 0, 1]@"
+    correct: false
+  - body: "@[1, 0, 0, 0, 1]@"
+    correct: true
+  - body: "@[0, 1, 0, 0, 1]@"
+    correct: false
+  comment: 17 is 16 plus 1. The binary digits are returned from the least significant position first.
+- key: ruby-067
+  categories:
+  - Ranges
+  body: |-
+    What does this Ruby expression return?
+
+    @(2...8).step(2).to_a@
+  answers:
+  - body: "@[2, 4, 6]@"
+    correct: true
+  - body: "@[2, 4, 6, 8]@"
+    correct: false
+  - body: "@[3, 5, 7]@"
+    correct: false
+  - body: "@[4, 6]@"
+    correct: false
+  comment: The sequence starts at 2 and advances by 2. Three dots exclude the endpoint.
+- key: ruby-068
+  categories:
+  - Ranges
+  body: |-
+    What does this Ruby expression return?
+
+    @(5..).first(3)@
+  answers:
+  - body: "@[0, 1, 2]@"
+    correct: false
+  - body: "@[5, 6, 7, 8]@"
+    correct: false
+  - body: "@[6, 7, 8]@"
+    correct: false
+  - body: "@[5, 6, 7]@"
+    correct: true
+  comment: The endless range starts at 5. Calling first with a count takes only that many elements.
+- key: ruby-069
+  categories:
+  - Iterators
+  body: |-
+    What does this Ruby expression return?
+
+    @[1, 2, 3, 4].filter_map { |n| n * 10 if n.even? }@
+  answers:
+  - body: "@[2, 4]@"
+    correct: false
+  - body: "@[20, 40]@"
+    correct: true
+  - body: "@[nil, 20, nil, 40]@"
+    correct: false
+  - body: "@[10, 30]@"
+    correct: false
+  comment: The block returns nil for odd inputs. Only the truthy block results are collected.
+- key: ruby-070
+  categories:
+  - Iterators
+  body: |-
+    What does this Ruby expression return?
+
+    @[2, 3, 4].reduce(1) { |total, n| total * n }@
+  answers:
+  - body: "@9@"
+    correct: false
+  - body: "@10@"
+    correct: false
+  - body: "@24@"
+    correct: true
+  - body: "@25@"
+    correct: false
+  comment: Starting with 1, the accumulator is multiplied by 2, then 3, then 4.
+- key: ruby-071
+  categories:
+  - Regexp
+  body: |-
+    What does this Ruby expression return?
+
+    @"a12b345".scan(/\d+/)@
+  answers:
+  - body: '@["1", "2", "3", "4", "5"]@'
+    correct: false
+  - body: "@[12, 345]@"
+    correct: false
+  - body: '@["12", "345"]@'
+    correct: true
+  - body: '@"12"@'
+    correct: false
+  comment: Each match consumes a run of digits. The matches remain strings.
+- key: ruby-072
+  categories:
+  - Symbols
+  body: |-
+    What does this Ruby expression return?
+
+    @%w[ruby rails].map(&:to_sym)@
+  answers:
+  - body: "@[:ruby, :rails]@"
+    correct: true
+  - body: '@["ruby", "rails"]@'
+    correct: false
+  - body: "@[:to_sym, :to_sym]@"
+    correct: false
+  - body: "@[:rubyrails]@"
+    correct: false
+  comment: The symbol passed as a block calls to_sym on each string.
+- key: ruby-073
+  categories:
+  - Operators
+  body: |-
+    What does this Ruby expression return?
+
+    @nil&.length || 42@
+  answers:
+  - body: "@nil@"
+    correct: false
+  - body: "@0@"
+    correct: false
+  - body: "@false@"
+    correct: false
+  - body: "@42@"
+    correct: true
+  comment: Safe navigation returns nil for a nil receiver, so the logical OR evaluates its right operand.
+- key: ruby-074
+  categories:
+  - Objects
+  body: |-
+    What does this Ruby expression return?
+
+    @a = [1]; b = a.dup; b << 2; a@
+  answers:
+  - body: "@[1, 2]@"
+    correct: false
+  - body: "@[1]@"
+    correct: true
+  - body: "@[2]@"
+    correct: false
+  - body: "@nil@"
+    correct: false
+  comment: The duplicate is a separate array. Appending to it leaves the original array unchanged.
+- key: ruby-075
+  categories:
+  - Methods
+  body: |-
+    What does this Ruby expression return?
+
+    @def price(amount, tax: 2); amount + tax; end; price(10, tax: 5)@
+  answers:
+  - body: "@15@"
+    correct: true
+  - body: "@12@"
+    correct: false
+  - body: "@17@"
+    correct: false
+  - body: "@10@"
+    correct: false
+  comment: The explicit keyword argument replaces the default tax of 2.
+- key: ruby-076
+  categories:
+  - Procs
+  body: |-
+    What does this Ruby expression return?
+
+    @double = ->(n) { n * 2 }; double.call(3) + double.call(4)@
+  answers:
+  - body: "@7@"
+    correct: false
+  - body: "@12@"
+    correct: false
+  - body: "@24@"
+    correct: false
+  - body: "@14@"
+    correct: true
+  comment: The lambda doubles each argument separately, producing 6 and 8.
+- key: ruby-077
+  categories:
+  - Exceptions
+  body: |-
+    What does this Ruby expression return?
+
+    @begin; 1 / 0; rescue ZeroDivisionError; :handled; ensure; :cleanup; end@
+  answers:
+  - body: "@:cleanup@"
+    correct: false
+  - body: "@:handled@"
+    correct: true
+  - body: "@nil@"
+    correct: false
+  - body: "@0@"
+    correct: false
+  comment: The rescue clause supplies the result. The ensure clause runs but its final symbol does not replace that result.
+- key: ruby-078
+  categories:
+  - Control Structures
+  body: |-
+    What does this Ruby expression return?
+
+    @case 0; when false then :no; when 0 then :zero; else :other; end@
+  answers:
+  - body: "@:no@"
+    correct: false
+  - body: "@:other@"
+    correct: false
+  - body: "@:zero@"
+    correct: true
+  - body: "@nil@"
+    correct: false
+  comment: Zero does not match false. The second branch matches the integer 0.
+- key: ruby-079
+  categories:
+  - Arrays
+  body: |-
+    What does this Ruby expression return?
+
+    @[1, 2, 3].rotate(-1)@
+  answers:
+  - body: "@[3, 2, 1]@"
+    correct: false
+  - body: "@[1, 2, 3]@"
+    correct: false
+  - body: "@[3, 1, 2]@"
+    correct: true
+  - body: "@[2, 3, 1]@"
+    correct: false
+  comment: A negative count rotates to the right, moving the last item to the front.
+- key: ruby-080
+  categories:
+  - Arrays
+  body: |-
+    What does this Ruby expression return?
+
+    @[:a, :b, :c].values_at(2, 0, 4)@
+  answers:
+  - body: "@[:a, :c]@"
+    correct: false
+  - body: "@[:c, :a]@"
+    correct: false
+  - body: "@nil@"
+    correct: false
+  - body: "@[:c, :a, nil]@"
+    correct: true
+  comment: Indices are read in the requested order. Index 4 is out of bounds and contributes nil.
+- key: ruby-081
+  categories:
+  - Arrays
+  body: |-
+    What does this Ruby expression return?
+
+    @[1, 2].zip([3])@
+  answers:
+  - body: "@[[1, 3], [2, nil]]@"
+    correct: true
+  - body: "@[[1, 3]]@"
+    correct: false
+  - body: "@[1, 3, 2]@"
+    correct: false
+  - body: "@[[1, 2], [3]]@"
+    correct: false
+  comment: zip builds one row per receiver element and fills missing entries with nil.
+- key: ruby-082
+  categories:
+  - Hashes
+  body: |-
+    What does this Ruby expression return?
+
+    @h = Hash.new([]); h[:a] << 1; h.keys@
+  answers:
+  - body: "@nil@"
+    correct: false
+  - body: "@[]@"
+    correct: true
+  - body: "@[:a]@"
+    correct: false
+  - body: "@[1]@"
+    correct: false
+  comment: The default array is mutated, but looking up a missing key does not insert it.
+- key: ruby-083
+  categories:
+  - Hashes
+  body: |-
+    What does this Ruby expression return?
+
+    @{a: 3}.merge({a: 7}) { |k, old, new_value| old - new_value }[:a]@
+  answers:
+  - body: "@7@"
+    correct: false
+  - body: "@3@"
+    correct: false
+  - body: "@-4@"
+    correct: true
+  - body: "@4@"
+    correct: false
+  comment: The conflict block receives the existing value first and the incoming value second.
+- key: ruby-084
+  categories:
+  - Strings
+  body: |-
+    What does this Ruby expression return?
+
+    @"banana".tr_s("an", "x")@
+  answers:
+  - body: '@"bxxxxx"@'
+    correct: false
+  - body: '@"bxx"@'
+    correct: false
+  - body: '@"banana"@'
+    correct: false
+  - body: '@"bx"@'
+    correct: true
+  comment: Both a and n become x. Adjacent translated copies of x collapse into one.
+- key: ruby-085
+  categories:
+  - Strings
+  body: |-
+    What does this Ruby expression return?
+
+    @"bookkeeper".squeeze("eo")@
+  answers:
+  - body: '@"bokkeper"@'
+    correct: true
+  - body: '@"bokeper"@'
+    correct: false
+  - body: '@"bookkeper"@'
+    correct: false
+  - body: '@"bokkeeper"@'
+    correct: false
+  comment: Only repeated e and o characters are squeezed. The double k remains.
+- key: ruby-086
+  categories:
+  - Strings
+  body: |-
+    What does this Ruby expression return?
+
+    @"ab:cd:ef".partition(":")@
+  answers:
+  - body: '@["ab:cd", ":", "ef"]@'
+    correct: false
+  - body: '@["ab", ":", "cd:ef"]@'
+    correct: true
+  - body: '@["ab", "cd", "ef"]@'
+    correct: false
+  - body: '@["ab", "cd:ef"]@'
+    correct: false
+  comment: partition preserves the first separator as the middle of three strings.
+- key: ruby-087
+  categories:
+  - Numbers
+  body: |-
+    What does this Ruby expression return?
+
+    @(-7).remainder(3)@
+  answers:
+  - body: "@1@"
+    correct: false
+  - body: "@-2@"
+    correct: false
+  - body: "@-1@"
+    correct: true
+  - body: "@2@"
+    correct: false
+  comment: The quotient truncated toward zero is -2, leaving -1 as the remainder.
+- key: ruby-088
+  categories:
+  - Numbers
+  body: |-
+    What does this Ruby expression return?
+
+    @13.clamp(2..9)@
+  answers:
+  - body: "@13@"
+    correct: false
+  - body: "@2@"
+    correct: false
+  - body: "@8@"
+    correct: false
+  - body: "@9@"
+    correct: true
+  comment: The value exceeds the upper bound, so clamp returns that bound.
+- key: ruby-089
+  categories:
+  - Ranges
+  body: |-
+    What does this Ruby expression return?
+
+    @(3...9).last@
+  answers:
+  - body: "@9@"
+    correct: true
+  - body: "@8@"
+    correct: false
+  - body: "@3@"
+    correct: false
+  - body: "@nil@"
+    correct: false
+  comment: Without a count, last returns the endpoint even when the range excludes it.
+- key: ruby-090
+  categories:
+  - Iterators
+  body: |-
+    What does this Ruby expression return?
+
+    @[1, 3, 2, 5].take_while(&:odd?)@
+  answers:
+  - body: "@[2, 5]@"
+    correct: false
+  - body: "@[1, 3]@"
+    correct: true
+  - body: "@[1, 3, 5]@"
+    correct: false
+  - body: "@[2]@"
+    correct: false
+  comment: The first even number ends the prefix. The later 5 is never tested.
+- key: ruby-091
+  categories:
+  - Iterators
+  body: |-
+    What does this Ruby expression return?
+
+    @[nil, false, 0].one?@
+  answers:
+  - body: "@0@"
+    correct: false
+  - body: "@nil@"
+    correct: false
+  - body: "@true@"
+    correct: true
+  - body: "@false@"
+    correct: false
+  comment: Only 0 is truthy, so exactly one element passes.
+- key: ruby-092
+  categories:
+  - Iterators
+  body: |-
+    What does this Ruby expression return?
+
+    @[1, 2, 3].each_cons(2).to_a@
+  answers:
+  - body: "@[[1, 2], [3]]@"
+    correct: false
+  - body: "@[[1, 3]]@"
+    correct: false
+  - body: "@[1, 2, 3]@"
+    correct: false
+  - body: "@[[1, 2], [2, 3]]@"
+    correct: true
+  comment: Each pair starts one position after the previous pair, so the pairs overlap.
+- key: ruby-093
+  categories:
+  - Regexp
+  body: |-
+    What does this Ruby expression return?
+
+    @"ruby42"[/([a-z]+)(\d+)/, 2]@
+  answers:
+  - body: '@"42"@'
+    correct: true
+  - body: "@42@"
+    correct: false
+  - body: '@"ruby42"@'
+    correct: false
+  - body: '@"ruby"@'
+    correct: false
+  comment: The second capture contains the digits as a string.
+- key: ruby-094
+  categories:
+  - Operators
+  body: |-
+    What does this Ruby expression return?
+
+    @2 ** 3 ** 2@
+  answers:
+  - body: "@256@"
+    correct: false
+  - body: "@512@"
+    correct: true
+  - body: "@64@"
+    correct: false
+  - body: "@36@"
+    correct: false
+  comment: Exponentiation groups from the right, giving 2 raised to the ninth power.
+- key: ruby-095
+  categories:
+  - Variables
+  body: |-
+    What does this Ruby expression return?
+
+    @a, *middle, b = 1, 2, 3, 4; middle@
+  answers:
+  - body: "@[2, 3, 4]@"
+    correct: false
+  - body: "@[1, 2, 3]@"
+    correct: false
+  - body: "@[2, 3]@"
+    correct: true
+  - body: "@2@"
+    correct: false
+  comment: The first and last values go to a and b. The splat collects the rest.
+- key: ruby-096
+  categories:
+  - Methods
+  body: |-
+    What does this Ruby expression return?
+
+    @def collect_ids(first, *rest); rest; end; collect_ids(7)@
+  answers:
+  - body: "@nil@"
+    correct: false
+  - body: "@[7]@"
+    correct: false
+  - body: "@7@"
+    correct: false
+  - body: "@[]@"
+    correct: true
+  comment: The required parameter consumes 7. No arguments remain for the rest array.
+- key: ruby-097
+  categories:
+  - Procs
+  body: |-
+    What does this Ruby expression return?
+
+    @proc { |a, b| [a, b] }.call(5)@
+  answers:
+  - body: "@[5, nil]@"
+    correct: true
+  - body: "@[5]@"
+    correct: false
+  - body: "@[5, 5]@"
+    correct: false
+  - body: "@nil@"
+    correct: false
+  comment: A non-lambda proc fills missing positional parameters with nil.
+- key: ruby-098
+  categories:
+  - Objects
+  body: |-
+    What does this Ruby expression return?
+
+    @a = [[1]]; b = a.dup; b.first << 2; a@
+  answers:
+  - body: "@[1, 2]@"
+    correct: false
+  - body: "@[[1, 2]]@"
+    correct: true
+  - body: "@[[1]]@"
+    correct: false
+  - body: "@[[1], 2]@"
+    correct: false
+  comment: dup makes a shallow copy. Both outer arrays still reference the same inner array.
+- key: ruby-099
+  categories:
+  - Control Structures
+  body: |-
+    What does this Ruby expression return?
+
+    @n = 0; result = while n < 3; n += 1; break n if n == 2; end; result@
+  answers:
+  - body: "@nil@"
+    correct: false
+  - body: "@true@"
+    correct: false
+  - body: "@2@"
+    correct: true
+  - body: "@3@"
+    correct: false
+  comment: The value passed to break becomes the value of the loop expression.
+- key: ruby-100
+  categories:
+  - Exceptions
+  body: |-
+    What does this Ruby expression return?
+
+    @begin; Integer("12"); rescue ArgumentError; :bad; else; :ok; end@
+  answers:
+  - body: "@12@"
+    correct: false
+  - body: "@:bad@"
+    correct: false
+  - body: "@nil@"
+    correct: false
+  - body: "@:ok@"
+    correct: true
+  comment: Conversion succeeds, so the else clause runs and supplies the result.

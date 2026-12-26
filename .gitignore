@@ -2,3 +2,5 @@ log/*.log
 tmp/**/*
 chromedriver.log
 config/database.yml
+db/*.sqlite3*
+.bundle/

@@ -1,117 +1,94 @@
-require 'test_helper'
+require "test_helper"
 
 class ExamFlowTest < ActionDispatch::IntegrationTest
+  include ActiveJob::TestHelper
 
-  context "User" do
-
-    setup do
-      DatabaseCleaner.clean
-      question_from_factory([true, false, false, false])
-      question_from_factory([false, true, false, false])
-      question_from_factory([false, false, true, false])
-      question_from_factory([false, false, false, true])
-    end
-
-    should "create, start, navigate and finish exam" do
-      visit('/')
-      assert page.has_content?('START HERE')
-      fill_in('Number of Questions', :with => '4')
-      click_button('Generate New Exam')
-      assert page.has_content?('New exam has been successfully generated.')
-      assert page.has_content?('Number of questions: 4')
-
-      click_link('Start Exam')
-      within("#question h2") do
-        assert page.has_content?('Question 1 of 4')
-      end
-      within("ul#questions_pagination li.current") do
-        assert page.has_content?("1")
-      end
-      within("table.answers_go") do
-        check("exam_question[answer1]")
-      end
-      click_link("Next")
-      within("ul#questions_pagination li.current") do
-        assert page.has_content?("2")
-      end
-      within("table.answers_go") do
-        check("exam_question[answer1]")
-      end
-      click_link("Next")
-      within("ul#questions_pagination li.current") do
-        assert page.has_content?("3")
-      end
-
-      page.evaluate_script("window.confirm = function(msg) { return true; }")
-      click_link("Finish Exam")
-      within("h2") do
-        assert page.has_content?("Your Score: 25%")
-      end
-      within("ul#scoresummary") do
-        assert page.has_content?("total: 4")
-        assert page.has_content?("viewed: 3")
-        assert page.has_content?("completed: 2")
-        assert page.has_content?("correct: 1")
-      end
-      within("ol.questions_summary") do
-        click_link("Q1: correct")
-      end
-      within("h2") do
-        assert page.has_content?('Question 1')
-      end
-      within("table.answers_review") do
-        assert has_field?("correct_answer1", checked: true, disabled: true)
-        assert has_field?("user_answer1", checked: true, disabled: true)
-        assert has_field?("correct_answer2", checked: false, disabled: true)
-        assert has_field?("user_answer2", checked: false, disabled: true)
-        assert has_field?("correct_answer3", checked: false, disabled: true)
-        assert has_field?("user_answer3", checked: false, disabled: true)
-        assert has_field?("correct_answer4", checked: false, disabled: true)
-        assert has_field?("user_answer4", checked: false, disabled: true)
-      end
-
-      click_link("Back")
-      within("ol.questions_summary") do
-        click_link("Q2: incorrect")
-      end
-      within("h2") do
-        assert page.has_content?('Question 2')
-      end
-      within("table.answers_review") do
-        assert has_field?("correct_answer1", checked: false, disabled: true)
-        assert has_field?("user_answer1", checked: true, disabled: true)
-        assert has_field?("correct_answer2", checked: true, disabled: true)
-        assert has_field?("user_answer2", checked: false, disabled: true)
-        assert has_field?("correct_answer3", checked: false, disabled: true)
-        assert has_field?("user_answer3", checked: false, disabled: true)
-        assert has_field?("correct_answer4", checked: false, disabled: true)
-        assert has_field?("user_answer4", checked: false, disabled: true)
-      end
-
-      click_link("Back")
-      within("ol.questions_summary") do
-        click_link("Q3: incorrect")
-      end
-      within("h2") do
-        assert page.has_content?('Question 3')
-      end
-      within("table.answers_review") do
-        assert has_field?("correct_answer1", checked: false, disabled: true)
-        assert has_field?("user_answer1", checked: false, disabled: true)
-        assert has_field?("correct_answer2", checked: false, disabled: true)
-        assert has_field?("user_answer2", checked: false, disabled: true)
-        assert has_field?("correct_answer3", checked: true, disabled: true)
-        assert has_field?("user_answer3", checked: false, disabled: true)
-        assert has_field?("correct_answer4", checked: false, disabled: true)
-        assert has_field?("user_answer4", checked: false, disabled: true)
-      end
-
-      click_link("Back")
-      click_link("New Exam")
-      assert new_exam_path, current_path
-    end
-
+  setup do
+    2.times { Question.create!(question_attributes) }
+    Question.create!(question_attributes.merge(active: false))
   end
 
-end
+  def start_exam
+    post exams_path, params: { num_of_questions: 2 }
+    @exam = Exam.last
+    assert_redirected_to start_exam_path(@exam)
+    follow_redirect!
+    assert_response :success
+    get go_exam_path(@exam)
+    assert_response :success
+    @first, @second = @exam.exam_questions
+  end
 
+  test "only available active questions can be drawn" do
+    get root_path
+    assert_select "input[max='2']"
+    [0, -1, 3, 31, "x"].each do |n|
+      post exams_path, params: { num_of_questions: n }
+      assert_response :unprocessable_content
+    end
+    start_exam
+    assert_equal Question.active.ids.sort, @exam.question_ids
+  end
+
+  test "navigate, score exact sets, review and submit feedback" do
+    start_exam
+    patch exam_question_path(@first), params: { exam_question: { answer1: 1 }, question: 2 }
+    follow_redirect!
+    assert_select "h2", "Question 2 of 2"
+    patch exam_question_path(@second), params: { exam_question: { answer1: 1, answer3: 1 }, finish: 1 }
+    follow_redirect!
+    assert_select "h1", "50.0%"
+    assert @exam.reload.completed?
+    assert @exam.completed_at
+    assert_not @first.reload.accurate
+    assert @second.reload.accurate
+    get review_exam_question_path(@second)
+    assert_response :success
+    post feedbacks_path, params: { exam_question_id: @second.id, feedback: { body: "" } }
+    assert_response :unprocessable_content
+    perform_enqueued_jobs do
+      post feedbacks_path, params: { exam_question_id: @second.id,
+        feedback: { author: "A", body: "Issue", category: "bug", question_id: @first.question_id } }
+    end
+    assert_equal @second.question_id, Feedback.last.question_id
+    assert_equal 1, ActionMailer::Base.deliveries.size
+  end
+
+  test "cannot preview answers or change a submitted exam" do
+    start_exam
+    get review_exam_question_path(@first)
+    assert_response :not_found
+    patch exam_question_path(@first), params: { exam_question: { answer1: 0 }, finish: 1 }
+    assert_equal 0, @exam.reload.score
+    patch exam_question_path(@first), params: { exam_question: { answer1: 1 } }
+    assert_response :not_found
+    assert_not @first.reload.answer1
+  end
+
+  test "another browser cannot read or submit answers" do
+    start_exam
+    reset!
+    get exam_path(@exam)
+    assert_response :not_found
+    patch exam_question_path(@first), params: { exam_question: { answer1: 1 } }
+    assert_response :not_found
+    patch exam_question_path(@first), params: { exam_question: { answer1: 0 }, finish: 1 }
+    assert_response :not_found
+  end
+  test "clearing all selections returns a question to viewed" do
+    start_exam
+    [1, 0].each do |value|
+      patch exam_question_path(@first), params: { exam_question: { answer1: value }, question: 1 }
+      assert_response :see_other
+    end
+    assert_equal "viewed", @first.reload.state
+    assert_not @first.choices.any?
+  end
+
+  test "an empty bank renders without a generation form" do
+    Question.update_all(active: false)
+    get root_path
+    assert_response :success
+    assert_select "#num_of_questions", count: 0
+  end
+end

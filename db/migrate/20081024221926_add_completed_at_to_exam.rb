@@ -1,4 +1,4 @@
-class AddCompletedAtToExam < ActiveRecord::Migration
+class AddCompletedAtToExam < ActiveRecord::Migration[4.2]
   def self.up
     add_column :exams, :completed_at, :datetime
   end

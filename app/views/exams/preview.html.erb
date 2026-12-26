@@ -1,0 +1,8 @@
+<h1>Exam #<%= @exam.id %></h1>
+<p><%= @exam.state %> · <%= @exam.created_at %></p>
+<% @exam.exam_questions.includes(:question).each do |item| %>
+  <div class="entry">
+    <strong><%= item.state %></strong>
+    <%= link_to truncate(item.question.body, length: 95), item.question %>
+  </div>
+<% end %>

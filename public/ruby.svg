@@ -1,0 +1,19 @@
+<svg viewBox="0 0 320 258" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="a" x2=".3" y2="1"><stop stop-color="#ff6575"/><stop offset="1" stop-color="#df0027"/></linearGradient>
+<linearGradient id="b" x2=".65" y2="1"><stop stop-color="#ff233e"/><stop offset="1" stop-color="#8f002c"/></linearGradient>
+<linearGradient id="c" x2=".5" y2="1"><stop stop-color="#ff9a94"/><stop offset="1" stop-color="#ff3749"/></linearGradient>
+</defs>
+<path fill="url(#b)" d="M3 83 77 5H243L317 83 160 254Z"/>
+<path fill="url(#a)" d="M3 83 77 5H243L317 83Z"/>
+<path fill="url(#c)" d="M3 83 77 5 91 83Z"/>
+<path fill="#ffb5af" d="M77 5H160L91 83Z"/>
+<path fill="url(#c)" d="M91 83 160 5 229 83Z"/>
+<path fill="#fc203f" d="M160 5H243L229 83Z"/>
+<path fill="url(#a)" d="M91 83H229L160 254Z"/>
+<path fill="#a30031" d="M229 83H317L160 254Z"/>
+<path fill="#ec0030" d="M229 83H317L202 150Z"/>
+<path fill="#ff354c" d="M3 83H91L118 150Z"/>
+<path fill="#fff" opacity=".23" d="M91 83H229L118 150ZM77 5H160L60 23Z"/>
+<path fill="none" stroke="#fff" opacity=".45" d="M3 83H317M77 5 91 83 160 5 229 83 243 5M91 83 160 254 229 83"/>
+</svg>

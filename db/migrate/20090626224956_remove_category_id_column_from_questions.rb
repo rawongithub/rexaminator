@@ -1,4 +1,4 @@
-class RemoveCategoryIdColumnFromQuestions < ActiveRecord::Migration
+class RemoveCategoryIdColumnFromQuestions < ActiveRecord::Migration[4.2]
   def self.up
     remove_column :questions, :category_id
   end

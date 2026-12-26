@@ -1,4 +1,4 @@
-class AddCategoryIdToQuestions < ActiveRecord::Migration
+class AddCategoryIdToQuestions < ActiveRecord::Migration[4.2]
   def self.up
     add_column :questions, :category_id, :integer
   end

@@ -1,54 +1,19 @@
-<% if @question.errors.any? %>
-  <div id="errorExplanation">
-    <h2><%= pluralize(@question.errors.count, "error") %> prohibited this question from being saved:</h2>
-    <ul>
-    <% @question.errors.full_messages.each do |msg| %>
-      <li><%= msg %></li>
+<%= form_with model: @question, class: "panel" do |f| %>
+  <p class="alert"><%= @question.errors.full_messages.to_sentence %></p>
+  <label><%= f.check_box :active %> Active</label>
+  <%= f.label :body, "Question (Textile)" %><%= f.text_area :body, required: true %>
+  <h2>Categories</h2>
+  <div class="features">
+    <%= f.collection_check_boxes :category_ids, Category.order(:name), :id, :name do |box| %>
+      <%= box.label { box.check_box + box.text } %>
     <% end %>
-    </ul>
+    <%= link_to "Add category", new_category_path %>
   </div>
+  <%= f.fields_for :answers do |a| %>
+    <%= a.label :body, "Answer #{a.index + 1}" %>
+    <%= a.text_area :body, required: true %>
+    <label><%= a.check_box :correct %> Correct</label>
+  <% end %>
+  <%= f.label :comment, "Explanation" %><%= f.text_area :comment %>
+  <%= f.submit %>
 <% end %>
-
-<%= form_for @question do |f| %>
-
-  <h3>Active: <%= f.check_box :active %> </h3>
-  <h3>Categories:</h3>
-  <p>
-    <ul id="categories">
-      <% @categories.each do |category| %>
-        <li>
-          <%= check_box_tag "question[category_ids][]", category.id, @question.categories.include?(category) %>
-          <%= category.name %>
-        </li>
-      <% end -%>
-    </ul>
-  </p>
-  <h3>Body:</h3>
-  <p>
-    <%= f.text_area :body, :cols => 80, :rows => 2, :class => 'autogrow' %>
-  </p>
-
-  <h3>Answers:</h3>
-  <p>
-    <table>
-      <tr>
-        <th><%= label :body, 'Body' %></th>
-        <th><%= label :correct, 'Correct' %></th>
-      </tr>
-      <%= f.fields_for :answers do |a| -%>
-      <tr>
-        <td><%= a.text_area :body, :cols => 80, :rows => 2, :class => 'autogrow' %></td>
-        <td><%= a.check_box :correct %></td>
-      </tr>
-      <% end -%>
-    </table>
-  </p>
-  <h3>Comment:</h3>
-  <p>
-    <%= f.text_area :comment, :cols => 80, :rows => 2, :class => 'autogrow' %>
-  </p>
-  <p>
-    <%= f.submit submit_text %>
-  </p>
-<% end %>
-

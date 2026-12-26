@@ -1,14 +1,8 @@
 class Notifier < ActionMailer::Base
-
-  ADMIN_EMAIL = "admin@rexaminator"
-
-  default :from => "rexaminator <no-reply@rexaminator>"
+  default from: ENV.fetch("MAIL_FROM", "rexaminator <no-reply@rexaminator>")
 
   def feedback_notification(feedback)
     @feedback = feedback
-    @question = @feedback.question
-    mail(:to => ADMIN_EMAIL, :subject => "New Feedback!")
+    mail(to: ENV.fetch("ADMIN_EMAIL", "admin@rexaminator"), subject: "New feedback")
   end
-
 end
-

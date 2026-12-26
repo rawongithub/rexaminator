@@ -1,4 +1,4 @@
-class CreateCategoriesQuestions < ActiveRecord::Migration
+class CreateCategoriesQuestions < ActiveRecord::Migration[4.2]
   def self.up
     puts 'start'
     create_table :categories_questions, :id => false do |t|

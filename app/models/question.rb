@@ -1,10 +1,10 @@
 class Question < ActiveRecord::Base
 
-  has_many :answers, :dependent => :destroy, :order => 'id ASC'
+  has_many :answers, -> { order(:id) }, dependent: :destroy
   has_many :exam_questions, :dependent => :destroy
   has_many :exams, :through => :exam_questions
-  has_and_belongs_to_many :categories, :uniq => true
-  has_many :feedbacks, :dependent => :destroy, :order => 'created_at DESC'
+  has_and_belongs_to_many :categories, -> { distinct }
+  has_many :feedbacks, -> { order(created_at: :desc) }, dependent: :destroy
 
   validates_presence_of :body
   validates_associated :answers, :on => :update
@@ -14,8 +14,8 @@ class Question < ActiveRecord::Base
 
   accepts_nested_attributes_for :answers
 
-  scope :active,   where(:active => true)
-  scope :inactive, where(:active => false)
+  scope :active, -> { where(:active => true) }
+  scope :inactive, -> { where(:active => false) }
 
   def min_one_category
     errors.add(:base, 'Minimum one category is needed') if self.categories.empty?

@@ -1,29 +1,13 @@
-<h3>Exam Id:</h3>
-<p>
-  <%= @exam.id %>
-</p>
-
-<h3>State: </h3>
-<p>
-  <%= @exam.state %>
-</p>
-
-<h3>Session ID:</h3>
-<p>
-  <%= @exam.sessionid %>
-</p>
-
-<h3>Questions:</h3>
-<ol class="showing">
-<% for question in @exam.questions %>
-  <li>[<%= question.id %>] <%=h question.body %></li>
-  <ol type="a" class="showing">
-    <% for answer in question.answers %>
-      <li>[<%= answer.id %>] [<%=to_sign answer.correct %>] <%= answer.body %></li>
-    <% end %>
-  </ol>
-
+<section class="panel">
+  <div class="eyebrow">Exam results</div>
+  <h1><%= @exam.score.round(1) %>%</h1>
+  <p><%= @exam.accurate %> correct out of <%= @items.size %> · <%= @items.count { |q| q.state == "completed_checked" } %> answered · <%= @items.count { |q| q.state != "loaded_checked" } %> viewed</p>
+  <%= link_to "New exam →", root_path, class: "primary" %>
+</section>
+<h2>Review answers</h2>
+<% @items.each_with_index do |item, i| %>
+  <%= link_to review_exam_question_path(item), class: "entry" do %>
+    <strong class="<%= item.accurate ? 'good' : 'alert' %>"><%= item.accurate ? 'Correct' : 'Incorrect' %></strong>
+    <span><%= i+1 %>. <%= truncate strip_tags(textile(item.question.body)), length: 95 %></span> →
+  <% end %>
 <% end %>
-</ol>
-<%= link_to 'Back', exams_path %>
-

@@ -1,56 +1,80 @@
 # Rexaminator
 
-Rexaminator is a multi choice test simulator application, based on Ruby On Rails (v3.2) framework.
-It has been particularly created for Ruby programming language, but can be used for any variety of domains.
+Ruby practice exams built with Ruby 3.4.13 and Rails 8.1. The public interface
+and admin panel use server-rendered HTML, CSS and vanilla JavaScript.
 
-## Features
+## Local setup
 
-* simple CRUD for questions with comments (authorized access)
-* exam generator (random set of some number of questions)
-* online exam tools (question navigation, final exam score with exam statistics, question review with comments)
+Install Ruby and Bundler, then run these commands from the project directory.
 
-## Instalation
-
-#### Get the code
-```
-$ git clone <repo_url>
+```sh
+bundle install
+test -f config/database.yml || cp config/database.yml.sample config/database.yml
+bin/rails db:prepare
+bin/rails server
 ```
 
-#### Install gems
-```
-$ bundle install
+Open [the exam simulator](http://localhost:3000).
+
+## Question bank
+
+`db/questions.yml` contains 100 questions (58 historical and 42 Ruby exercises).
+Some historical questions target older Ruby versions. The SQL dump is archival.
+A fresh database loads the bank during setup. To extend an existing database, run
+
+```sh
+bin/rails db:migrate db:seed
 ```
 
-#### Setup database
-```
-$ cp config/database.yml.sample config/database.yml
-$ vim config/database.yml
+Append generated or hand-written questions in the same YAML format. Use a new
+permanent key, one or more category names from the top-level list, a body,
+four distinct answer strings with boolean `correct` flags, and an explanation
+in `comment`. Mark all correct answers. Quote Ruby snippets and wrap them in
+`@` for display. Check each exercise against the intended Ruby version.
+Update the expected counts in the bank tests when expanding the collection.
+
+The importer adds missing keys in a transaction. It links older records by
+prompt and answer texts regardless of order. Previously edited texts may
+prevent a match on the first import. Corrections with a `previous_digest` apply only when the stored prompt,
+ordered answers and correctness flags match the previous version. The importer
+keeps question and answer IDs, comments and activation settings intact. Edit existing records in the admin panel and mirror
+shared corrections in YAML for fresh installs. Deactivate unwanted questions
+to keep them disabled across imports. Deleted bank entries return on reseeding.
+
+## Administration
+
+For [admin access](http://localhost:3000/admin), set `ADMIN_PASSWORD` in the
+server environment before starting Rails. Login defaults to `admin` and can be
+changed using `ADMIN_LOGIN`. Login is disabled without a password. Sessions
+expire after an hour. Development email goes to files in `tmp/mails`.
+
+## Verification
+
+```sh
+bin/rails test
+bin/rails zeitwerk:check
 ```
 
-#### Bootstrap database
-```
-$ rake db:create db:migrate
-```
+Review new Ruby expressions before testing. The bank test runs expression
+examples from the repository in a Ruby subprocess.
 
-#### Seed sample database content
-```
-$ psql rexaminator_development -U <user> -W < ./db/db_dump.sql
-```
+Keep the test database separate from development and production.
 
-#### Run the app server
-```
-$ rails server
-```
+## Existing installations and production
 
-#### Access the application (public)
-```
-http://localhost:3000
-```
+Back up PostgreSQL and test the upgrade on a copy first. Keep your existing
+database.yml or set DATABASE_URL to the PostgreSQL connection URL. Run
+`RAILS_ENV=production bin/rails db:migrate` against the existing database.
+Do not reload the schema or the SQL dump over existing records. Old Rails 3
+sessions will be invalidated. Review any pending legacy delayed jobs before
+starting workers.
 
-#### Access the admin panel
-```
-http://localhost:3000/admin
-```
+Configure HTTPS, SECRET_KEY_BASE, DATABASE_URL, ADMIN_PASSWORD and APP_HOST
+(the public hostname). Set MAIL_FROM and ADMIN_EMAIL for feedback notifications.
+Configure a local SMTP relay or adapt the Action Mailer SMTP settings in
+config/environments/production.rb. Run both processes with the same environment.
 
-username: admin,
-password: secret
+```sh
+RAILS_ENV=production bin/rails server
+RAILS_ENV=production bin/rails jobs:work
+```

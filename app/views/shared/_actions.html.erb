@@ -1,0 +1,4 @@
+<div class="row">
+  <%= link_to "Edit", edit_polymorphic_path(record), class: "primary" %>
+  <%= button_to "Delete", record, method: :delete, data: { confirm: "Permanently delete this record?" } %>
+</div>

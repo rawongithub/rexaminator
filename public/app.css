@@ -1,0 +1,103 @@
+*{box-sizing:border-box}
+:root{--red:#d7163e;--line:#dedfe6;--ink:#1a1b29;accent-color:var(--red)}
+body{margin:0;background:#f8f8fb;color:var(--ink);font:16px/1.55 system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;overflow-wrap:anywhere}
+.wrap{width:min(100% - 44px,1000px);margin-inline:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+nav,.row,.entry,.choice,.features,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+nav{min-height:78px;padding-block:12px}
+a{color:var(--red);font-weight:600;text-decoration:none}
+a:hover{text-decoration:underline}
+.brand,.admin{display:flex;align-items:center;gap:10px;color:var(--ink)}
+.brand{font-size:22px;letter-spacing:-1px;font-weight:800;margin-right:auto}
+.admin{font-size:14px;color:#535462}
+main{flex:1;padding-block:44px 68px}
+footer{justify-content:space-between;border-top:1px solid var(--line);padding:24px 0;color:#686b7e;font-size:13px}
+h1,h2{line-height:1.12;letter-spacing:-.045em;margin:0 0 22px}
+h1{font-size:clamp(34px,5vw,56px)}
+h2{font-size:26px}
+p{color:#5d5f73}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;padding:18px 3% 44px}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:12px;text-transform:uppercase;letter-spacing:.14em;font-weight:750;color:var(--red);margin-bottom:20px}
+i{border-radius:50%;background:var(--red);width:8px;height:8px;box-shadow:0 0 0 5px #ffe2eb}
+.hero h1{font-size:clamp(56px,6.6vw,82px);letter-spacing:-.067em;line-height:1.01;font-weight:800}
+em{color:var(--red);font-style:normal}
+.hero p{max-width:480px;font-size:18px;margin:0}
+.art{position:relative;display:grid;place-items:center;aspect-ratio:1.3;background:radial-gradient(#dedbe4 1px,transparent 1.4px) center/18px 18px;isolation:isolate}
+.art:before,.art:after{content:"";position:absolute;inset:23% 4%;border:1px solid #edbdcd;border-radius:100%;transform:rotate(-25deg);z-index:-1}
+.art:after{transform:rotate(22deg);border-color:#e2dce9}
+.art img{width:62%;transform:rotate(-11deg);filter:drop-shadow(0 26px 18px #ee003134)}
+.art b,.art strong{position:absolute;color:var(--red)}
+.art b{font:bold 18px monospace;border:1px solid #ece8ef;background:white;border-radius:13px;padding:12px;box-shadow:0 7px 16px #2815310d}
+.art b:first-of-type{top:12%;left:5%;transform:rotate(-10deg)}
+.art b:nth-of-type(2){right:3%;bottom:16%;transform:rotate(10deg)}
+.art b:last-of-type{left:12%;bottom:9%;transform:rotate(7deg)}
+.art strong{font-size:30px;top:3%;right:19%}
+.art strong:last-child{font-size:20px;top:59%;left:5%}
+.panel,.entry{background:white;border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,40px);margin:20px 0 28px;box-shadow:0 10px 30px #22203606,0 2px 4px #22203603}
+.setup{margin:0;padding-bottom:24px}
+.narrow{max-width:580px;margin:40px auto}
+.row{justify-content:space-between;margin-top:22px}
+.row h2{margin:0}
+label{display:block;font-weight:600;font-size:14px;margin:16px 0 7px}
+button,input,textarea,select,.primary{font:inherit;color:inherit;padding:12px 17px;border-radius:11px;border:1px solid #d5d6e0;background:white;max-width:100%}
+button,input[type=submit],.primary{cursor:pointer;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:22px}
+button:hover,.choice:has(:checked),[aria-pressed=true],[aria-current=true]{background:#fff1f4;border-color:#ef4565;color:var(--red)}
+.primary,input[type=submit]{background:var(--red);color:white;border-color:transparent;padding-inline:26px}
+.primary:hover,input[type=submit]:hover{background:#b20b30;color:white;text-decoration:none}
+.primary span{font-size:23px;line-height:1}
+.setup .row{margin-top:0}
+.stepper,.presets{display:flex;align-items:center}
+.stepper{border:1px solid #d5d6e0;border-radius:12px}
+.stepper>*{border:0;width:52px;text-align:center;padding:8px 0;font-weight:650;font-size:20px}
+.stepper input{appearance:textfield;font-size:17px}
+input::-webkit-inner-spin-button{appearance:none}
+.presets{gap:9px;margin-right:auto}
+.presets button{width:54px;padding-inline:6px;white-space:nowrap}
+.features{border-top:1px solid #eeeef2;margin-top:28px;padding-top:21px;font-size:14px;font-weight:500;gap:32px;color:#57596a}
+.features span:first-letter,.good,.notice{color:#08785d}
+.alert{color:#bb1238}
+input:is([type=text],[type=password]),textarea,select{width:100%;display:block;margin-bottom:16px}
+input[type=checkbox]{width:20px;height:20px;flex-shrink:0}
+textarea{min-height:100px}
+.choice,.entry{border:1px solid var(--line);padding:16px;border-radius:12px;margin:10px 0;flex-wrap:nowrap;font-size:16px;font-weight:500;color:var(--ink)}
+label.choice{cursor:pointer}
+.choice p,.prompt p{margin:0;color:inherit}
+.choice>*:last-child,.entry>*:last-child{min-width:0}
+.choice small{margin-left:auto}
+.prompt{font-size:21px;font-weight:600}
+pre{overflow:auto;background:#f6f6fa;padding:14px}
+progress{width:100%;height:10px}
+.numbers{gap:6px}
+.numbers button{padding:8px;white-space:nowrap;min-width:42px}
+.completed{background:#def7ee}
+.pagination{word-spacing:10px}
+@media(max-width:820px){
+.setup .primary{width:100%}
+.features{gap:14px}
+.hero{padding-inline:0}
+.hero p{font-size:16px}
+.art b{font-size:13px;padding:8px}
+}
+@media(max-width:650px){
+.wrap{width:calc(100% - 32px)}
+main{padding-block:26px}
+nav{min-height:62px;font-size:14px}
+.brand{font-size:19px}
+.hero{display:block;position:relative;padding:10px 0 26px}
+.hero h1{font-size:clamp(38px,10.4vw,60px);margin-bottom:16px}
+.eyebrow{font-size:10px;margin-bottom:14px}
+.art{position:absolute;width:37%;right:-2%;top:12%}
+.art b,.art strong:last-child{display:none}
+.art strong{font-size:15px;top:-8%}
+.art img{width:76%}
+.setup .row{gap:12px}
+.presets,.stepper{width:100%;justify-content:space-between}
+.presets button{flex:1;padding:8px}
+.features{font-size:12px;justify-content:center;gap:6px 12px}
+.row button{flex:auto}
+.entry,.choice{flex-wrap:wrap;gap:8px}
+.choice span{flex:1;min-width:0}
+}
+code{white-space:pre-wrap;overflow-wrap:anywhere;font:500 .92em/1.6 ui-monospace,monospace}
+.choice>div{min-width:0}
+@media(max-width:350px){.hero h1{font-size:10vw}}

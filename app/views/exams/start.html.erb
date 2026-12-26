@@ -1,8 +1,7 @@
-<div class="center">
-  <h2>New exam has been successfully generated.</h2>
-  <p>Number of questions: <strong><%= @num_of_questions %></strong></p>
-  <ul id="startmenu">
-    <li><%= link_to "Start Exam", go_exam_url(@exam), :class => "rbutton", :title => "Examine your Ruby knowledge online" %></li>
-  </ul>
-</div>
-
+<section class="panel narrow">
+  <div class="eyebrow">Ruby practice exam</div>
+  <h1><%= pluralize @exam.questions.size, "question" %></h1>
+  <p>Select all correct answers for each question. Only an exact match earns a point. You can skip questions and return before finishing.</p>
+  <%= link_to "Start exam →", go_exam_path(@exam), class: "primary" %>
+  <%= link_to "Change settings", root_path %>
+</section>

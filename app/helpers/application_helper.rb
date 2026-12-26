@@ -1,9 +1,5 @@
-# Methods added to this helper will be available to all templates in the application.
 module ApplicationHelper
-
-  def yes_no(bool ,yes = 'yes', no = 'no')
-    bool ? yes : no
+  def textile(value)
+    sanitize RedCloth.new(value.to_s).to_html
   end
-
 end
-

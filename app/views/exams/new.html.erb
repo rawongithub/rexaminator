@@ -1,40 +1,37 @@
-<% if @exam.errors.any? %>
-  <div id="errorExplanation">
-    <h2>Invalid data. Can't generate a new exam.</h2>
-    <ul>
-    <% @exam.errors.full_messages.each do |msg| %>
-      <li><%= msg %></li>
-    <% end %>
-    </ul>
+<section class="hero">
+  <div>
+    <div class="eyebrow"><i></i> Ruby exam simulator</div>
+    <h1>Test your<br><em>Ruby</em> skills.</h1>
+    <p>Try a random set of multiple-choice questions. Get instant results and review every answer.</p>
   </div>
-<% end %>
-
-<div id="info" class="rbox">
-  <h2>Do you really know Ruby?</h2>
-  <p>
-    REXAMINATOR is another one online exam simulator that can help you test and improve your knowledge of
-    <strong>Ruby</strong> programming language.
-  </p>
-  <p>
-    Right now, you can test yourself online with multiple choice test simulator - no user registration required - just go and enjoy:)
-  </p>
-  <p>
-    <strong>NOTE:</strong> This is a test version with only tens of sample questions on board.
-  </p>
-</div>
-
-<div id="start" class="rbox">
-  <h2>&raquo; START HERE &laquo;</h2>
-  <%= form_for @exam do %>
-    <div>
-      <%= label_tag :num_of_questions, 'Number of Questions ' %>
-      <%= text_field_tag :num_of_questions, nil, :size => 3, :maxlength => 3, :title => 'Number of questions for new exam (1-30)' %>
+  <div class="art" aria-hidden="true">
+    <img src="/ruby.svg" alt="">
+    <b>{ }</b><b>&lt;/&gt;</b><b>:rb</b><strong>✦</strong><strong>✦</strong>
+  </div>
+</section>
+<section class="panel setup">
+  <h2>Set up your exam</h2>
+  <% if @limit.positive? %>
+    <%= form_with url: exams_path do |f| %>
+      <%= f.label :num_of_questions, "Number of questions" %>
+      <div class="row">
+        <div class="stepper">
+          <button type="button" data-step="-1" aria-label="Decrease">−</button>
+          <%= f.number_field :num_of_questions, min: 1, max: @limit, required: true, value: [10, @limit].min %>
+          <button type="button" data-step="1" aria-label="Increase">+</button>
+        </div>
+        <div class="presets">
+          <% [5, 10, 20, @limit].uniq.sort.each do |n| %>
+            <% if n <= @limit %><button type="button" data-count="<%= n %>"><%= n %></button><% end %>
+          <% end %>
+        </div>
+        <button class="primary">Generate exam <span>→</span></button>
+      </div>
+    <% end %>
+    <div class="features">
+      <span>✓ &nbsp; No registration</span><span>✓ &nbsp; No time limit</span><span>✓ &nbsp; Detailed review</span>
     </div>
-    <div id="newexambutton">
-      <%= submit_tag "Generate New Exam", :title => "Click to generate new exam", :class => "rbutton" %>
-    </div>
+  <% else %>
+    <p>No active questions yet. An administrator can add questions in the admin panel.</p>
   <% end %>
-</div>
-
-<div id="newexamloader"></div>
-
+</section>

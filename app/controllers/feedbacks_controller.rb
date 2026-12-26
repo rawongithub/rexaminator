@@ -1,60 +1,40 @@
 class FeedbacksController < ApplicationController
-
-  before_filter :session_expiry
-  before_filter :authorize, :except => [:create]
+  before_action :authorize, except: :create
+  before_action :load_feedback, except: %i[index create]
 
   def index
-    @feedbacks = Feedback.order('created_at DESC')
+    @feedbacks = Feedback.includes(:question).order(created_at: :desc)
   end
 
   def create
-    @feedback = Feedback.new(params[:feedback])
-    respond_to do |format|
-      if @feedback.save
-        flash[:notice] = "Your feedback has been successfully sent. Thank You."
-        format.html {redirect_to review_exam_question_path(:id => params[:exam_question_id], :order_number => params[:order_number])}
-        format.js
-      else
-        format.html do
-          redirect_to review_exam_question_path(:id => params[:exam_question_id], :order_number => params[:order_number])
-        end
-        format.js {render :action => :error}
-      end
-    end
-
-  end
-
-  def edit
-    @feedback = Feedback.find(params[:id])
-  end
-
-  def update
-    @feedback = Feedback.find(params[:id])
-    respond_to do |format|
-      if @feedback.update_attributes(params[:feedback])
-        flash[:notice] = 'Feedback was successfully updated.'
-        format.html { redirect_to feedbacks_url }
-      else
-        format.html { render :action => "edit" }
-      end
+    @item = reviewed_question(params[:exam_question_id])
+    @feedback = @item.question.feedbacks.build(params.require(:feedback).permit(:category, :body, :author))
+    if @feedback.save
+      redirect_to review_exam_question_path(@item), notice: "Thank you for your feedback."
+    else
+      render "exam_questions/review", status: :unprocessable_content
     end
   end
 
   def show
-    @feedback = Feedback.find(params[:id])
-    respond_to do |format|
-      format.html
-    end
+  end
+
+  def edit
+  end
+
+  def update
+    @feedback.update!(params.require(:feedback).permit(:active))
+    redirect_to feedbacks_path
   end
 
   def destroy
-    @feedback = Feedback.find(params[:id])
-    @feedback.destroy
-
-    respond_to do |format|
-      format.html { redirect_to(feedbacks_url) }
-    end
+    @feedback.destroy!
+    redirect_to feedbacks_path, status: :see_other
   end
 
-end
+  private
 
+  def load_feedback
+    @feedback = Feedback.find(params[:id])
+  end
+end

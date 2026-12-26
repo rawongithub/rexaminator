@@ -1,34 +1,10 @@
-<h2>Exams (<%= @num_of_exams %>)</h2>
-
-<p>
-  generated: <%= @generated_count %>,
-  started: <%= @started_count %>,
-  checked: <%= @checked_count %>,
-  completed: <%= @completed_count %>
-</p>
-
-<%= will_paginate @exams %>
-
-<table class="listing">
-  <tr>
-    <th>id</th>
-    <th>state</th>
-    <th>sessionid</th>
-    <th>created at</th>
-    <th></th>
-  </tr>
-
-<% for exam in @exams %>
-  <tr class="<%= cycle('odd', 'even') %>">
-    <td><%= exam.id %></td>
-    <td><%= exam.state %></td>
-    <td><%= exam.sessionid %></td>
-    <td><%= exam.created_at.to_s(:db) %></td>
-    <td>
-      <div><%= link_to 'Show', exam %></div>
-      <div><%= link_to 'Destroy', exam, :confirm => 'Are you sure?', :method => :delete %></div>
-    </td>
-  </tr>
+<h1>Exams</h1>
+<p><%= @counts.sum { |_, n| n } %> total · <%= @counts.map { |state, n| "#{n} #{state}" }.join(" · ") %></p>
+<% @exams.each do |exam| %>
+  <div class="entry">
+    <%= link_to "Exam ##{exam.id}", exam %> <%= exam.state %> · <%= exam.created_at.to_date %>
+    <% if exam.completed? %><%= exam.score.round %>%<% end %>
+    <%= button_to "Delete", exam, method: :delete, data: { confirm: "Delete this exam?" } %>
+  </div>
 <% end %>
-</table>
-
+<%= will_paginate @exams %>

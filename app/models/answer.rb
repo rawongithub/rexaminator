@@ -4,7 +4,6 @@ class Answer < ActiveRecord::Base
 
   validates :body, :presence => true
 
-  attr_accessible :body, :correct, :question_id
 
   def accurate?(bool)
     self.correct == bool

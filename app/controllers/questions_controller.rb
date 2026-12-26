@@ -1,91 +1,51 @@
 class QuestionsController < ApplicationController
+  before_action :authorize
+  before_action :load_question, except: %i[index new create]
 
-  NUM_ANSWERS = 4
-
-  before_filter :session_expiry
-  before_filter :authorize
-
-  # GET /questions
   def index
-    @num_of_questions = Question.count
-    @questions = Question.paginate(:page => params[:page], :per_page => 20, :order => 'id DESC')
-    @active_count = Question.active.count
-    @inactive_count = Question.inactive.count
+    @questions = Question.order(id: :desc).paginate(page: params[:page], per_page: 20)
   end
 
-  # GET /questions/1
   def show
-    @question = Question.find(params[:id])
-    @categories = @question.categories.sort{|a,b| a.name <=> b.name}
-
-    respond_to do |format|
-      format.html # show.html.erb
-    end
   end
 
-  # GET /questions/new
   def new
     @question = Question.new
-    @categories = Category.order(:name)
-    NUM_ANSWERS.times{@question.answers.build}
-
-    respond_to do |format|
-      format.html # new.html.erb
-    end
+    4.times { @question.answers.build }
   end
 
-  # GET /questions/1/edit
   def edit
-    @question = Question.find(params[:id])
-    @categories = Category.order(:name)
-
   end
 
-  # POST /questions
   def create
-    @question = Question.new
-    @question.accessible = :all if admin?
-    @question.attributes = params[:question]
-    @categories = Category.order(:name)
-    respond_to do |format|
-      if @question.save
-        flash[:notice] = 'Question has been successfully created.'
-        format.html { redirect_to(@question) }
-      else
-        format.html { render :action => "new" }
-      end
+    @question = Question.new(question_params)
+    if @question.save
+      redirect_to @question
+    else
+      render :new, status: :unprocessable_content
     end
   end
 
-  # PUT /questions/1
   def update
-    params[:question][:category_ids] ||= []
-    @question = Question.find(params[:id])
-    @question.accessible = :all if admin?
-    @question.attributes = params[:question]
-    @categories = Category.order(:name)
-
-    respond_to do |format|
-      if @question.valid? && @question.answers.all?(&:valid?)
-        @question.save!
-        @question.answers.each(&:save!)
-        flash[:notice] = 'Question has been successfully updated.'
-        format.html { redirect_to(@question) }
-      else
-        format.html { render :action => "edit" }
-      end
+    if @question.update(question_params)
+      redirect_to @question
+    else
+      render :edit, status: :unprocessable_content
     end
   end
 
-  # DELETE /questions/1
   def destroy
-    @question = Question.find(params[:id])
-    @question.destroy
-
-    respond_to do |format|
-      format.html { redirect_to(questions_url) }
-    end
+    @question.destroy!
+    redirect_to questions_path, status: :see_other
   end
 
-end
+  private
 
+  def load_question
+    @question = Question.find(params[:id])
+  end
+
+  def question_params
+    params.require(:question).permit(:body, :comment, :active, category_ids: [], answers_attributes: [:id, :body, :correct])
+  end
+end

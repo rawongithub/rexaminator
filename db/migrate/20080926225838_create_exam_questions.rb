@@ -1,4 +1,4 @@
-class CreateExamQuestions < ActiveRecord::Migration
+class CreateExamQuestions < ActiveRecord::Migration[4.2]
   def self.up
     create_table :exam_questions do |t|
       t.integer :exam_id,     :null => false 

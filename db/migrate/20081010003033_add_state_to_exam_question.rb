@@ -1,4 +1,4 @@
-class AddStateToExamQuestion < ActiveRecord::Migration
+class AddStateToExamQuestion < ActiveRecord::Migration[4.2]
   def self.up
     add_column :exam_questions, :state, :string
   end

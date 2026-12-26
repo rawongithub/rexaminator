@@ -1,28 +1,23 @@
 class SessionsController < ApplicationController
-
-  before_filter :session_expiry, :except => [:new, :create]
-
   def new
-
   end
 
   def create
-    session[:login] = params[:login]
-    session[:password] = Digest::SHA1.hexdigest(params[:password])
-    flash[:notice] = "Successfully logged in"
-    if (redirect_uri = session[:intended_action])
-      redirect_to redirect_uri
-      session[:intended_action] = nil
+    password = ENV["ADMIN_PASSWORD"]
+    if password.present? && params[:login] == ENV.fetch("ADMIN_LOGIN", "admin") &&
+        ActiveSupport::SecurityUtils.secure_compare(password, params[:password].to_s)
+      destination = url_from(session[:destination])
+      reset_session
+      session[:admin] = true
+      redirect_to destination || admin_path
     else
-      redirect_to admin_path
+      flash.now[:alert] = "Invalid login or password."
+      render :new, status: :unprocessable_content
     end
   end
 
   def destroy
     reset_session
-    flash[:notice] = "Successfully logged out"
-    redirect_to login_path
+    redirect_to root_path
   end
-
 end
-
