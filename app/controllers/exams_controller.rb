@@ -1,4 +1,12 @@
 class ExamsController < ApplicationController
+  rescue_from ActionController::InvalidAuthenticityToken do |error|
+    raise error unless action_name == "create" && request.format.html?
+
+    @limit = question_limit
+    flash.now[:alert] = "This form is no longer valid. Please generate your exam again."
+    render :new, status: :unprocessable_content
+  end
+
   before_action :authorize, only: %i[index destroy]
   before_action :load_exam, except: %i[index new create]
 

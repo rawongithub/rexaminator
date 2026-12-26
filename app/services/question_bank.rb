@@ -27,8 +27,15 @@ class QuestionBank
 
         existing = Question.find_by(bank_key: key)
         if (previous = row["previous_digest"])
-          existing ||= legacy[previous]
-          if existing && digest(existing) == previous
+          digests = Array(previous)
+          existing ||= legacy.values_at(*digests).compact.first
+          if existing && digests.include?(digest(existing))
+            if (removed = row["removed_category"])
+              existing.categories.delete(existing.categories.where(name: removed).to_a)
+            end
+            if existing.comment.nil? || Digest::SHA256.hexdigest(existing.comment) == row["previous_comment_digest"]
+              existing.comment = row["comment"]
+            end
             existing.update!(body:, bank_key: key)
             existing.answers.zip(answers).each do |answer, attributes|
               answer.update!(attributes.slice("body", "correct"))

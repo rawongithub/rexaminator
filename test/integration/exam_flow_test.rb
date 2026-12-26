@@ -19,6 +19,26 @@ class ExamFlowTest < ActionDispatch::IntegrationTest
     @first, @second = @exam.exam_questions
   end
 
+  test "an expired form cannot create an exam and offers a working replacement" do
+    previous = ActionController::Base.allow_forgery_protection
+    ActionController::Base.allow_forgery_protection = true
+    get root_path
+    token = css_select("form input[name=authenticity_token]").first["value"]
+    reset!
+    assert_no_difference "Exam.count" do
+      post exams_path, params: { num_of_questions: 2, authenticity_token: token }
+    end
+    assert_response :unprocessable_content
+    assert_select "[role=status]", /generate your exam again/
+    replacement = css_select("form input[name=authenticity_token]").first["value"]
+    assert_difference "Exam.count", 1 do
+      post exams_path, params: { num_of_questions: 2, authenticity_token: replacement }
+    end
+    assert_redirected_to start_exam_path(Exam.last)
+  ensure
+    ActionController::Base.allow_forgery_protection = previous
+  end
+
   test "only available active questions can be drawn" do
     get root_path
     assert_select "input[max='2']"

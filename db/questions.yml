@@ -1,6 +1,6 @@
 ---
 categories:
-  Others: Questions that cannot be assign to any defined category.
+  Others: Questions outside the other categories.
   Data Types: ''
   Numbers: ''
   Strings: ''
@@ -12,8 +12,6 @@ categories:
   Objects: ''
   Idioms: ''
   Regexp: ''
-  Ruby 1.8: All questions specific for Ruby 1.8
-  Ruby 1.9: All questions specific for Ruby 1.9
   Methods: ''
   Variables: ''
   Constants: ''
@@ -27,23 +25,25 @@ questions:
   categories:
   - Data Types
   - Numbers
-  body: Which class is a common ancestor of Integer, Float, Rational and Complex?
+  body: Which class is the direct superclass of @Integer@, @Float@, @Rational@ and @Complex@?
   answers:
-  - body: "@Fixnum@"
+  - body: "@Object@"
     correct: false
-  - body: "@Bignum@"
+  - body: "@BasicObject@"
     correct: false
   - body: "@Numeric@"
     correct: true
   - body: "@BigDecimal@"
     correct: false
-  comment:
-  previous_digest: 16ef9e98b90326f5903f806fa7f6ab29050f96e4b5e8de5709429dd3fbeed0ed
+  comment: All four classes inherit directly from Numeric. Integer represents whole numbers of any size.
+  previous_digest:
+  - 16ef9e98b90326f5903f806fa7f6ab29050f96e4b5e8de5709429dd3fbeed0ed
+  - 771b6e875176f912078be8f887ba100aed9a09681b719c168d1b76fa06a6807e
 - key: ruby-002
   categories:
   - Data Types
   - Numbers
-  body: Which of the following are valid object of class Integer or one of its subclasses?
+  body: Which literals produce an @Integer@?
   answers:
   - body: "@-123@"
     correct: true
@@ -53,7 +53,8 @@ questions:
     correct: true
   - body: "@123456789123456789123456789123456789@"
     correct: true
-  comment:
+  comment: Ruby supports hexadecimal notation, underscores between digits and arbitrary precision integers.
+  previous_digest: bb8376e95e43df481d37c4c8ee3e3d2ba9402bea62a4eb531b5125e513b88aba
 - key: ruby-003
   categories:
   - Data Types
@@ -115,7 +116,7 @@ questions:
 - key: ruby-007
   categories:
   - Strings
-  body: "We have given:\r\n@str = 'abcdef'@Which of the following will return the string _\"def\"_?"
+  body: Given @str = "abcdef"@, which expressions return @"def"@?
   answers:
   - body: "@str[0,-3]@"
     correct: false
@@ -125,7 +126,8 @@ questions:
     correct: false
   - body: "@str['def']@"
     correct: true
-  comment:
+  comment: A negative start index counts from the end. A string argument selects the matching substring.
+  previous_digest: 7f5c78278b5ba1ff663fd95a0360c2be088f946512948513a37114b97cc0f894
 - key: ruby-008
   categories:
   - Strings
@@ -201,7 +203,7 @@ questions:
   categories:
   - Data Types
   - Ranges
-  body: Given @limit = (10...20)@, which expressions return @true@ in Ruby 3.4?
+  body: Given @limit = (10...20)@, which expressions return @true@?
   answers:
   - body: "@15.member? limit@"
     correct: false
@@ -211,14 +213,16 @@ questions:
     correct: false
   - body: "@limit.size < 100@"
     correct: true
-  comment:
-  previous_digest: d5809a7f41a5e9176ad8bb27c5ec6436345c3db95f8a964d07054abc79d1e87e
+  comment: The range includes 10 and excludes 20, so it contains ten integers. The receiver of member? must support membership tests.
+  previous_digest:
+  - d5809a7f41a5e9176ad8bb27c5ec6436345c3db95f8a964d07054abc79d1e87e
+  - 0c865b419ab792bd4872fe9b54142a3604206be61f8e03b1d4e2dac8ad659c72
 - key: ruby-014
+  removed_category: Ruby 1.8
   categories:
   - Data Types
   - Ranges
-  - Ruby 1.8
-  body: Which expressions involving ranges return @true@?
+  body: Which comparisons and membership tests on ranges return @true@?
   answers:
   - body: "@(1..5) > (1...5)@"
     correct: false
@@ -228,8 +232,10 @@ questions:
     correct: true
   - body: '@("e".."g").include? "g"@'
     correct: true
-  comment:
-  previous_digest: 46cd25cbe8b82990202f21b56c6c03978441a1929859eadd1c5e626d0b9d5c2e
+  comment: For numeric endpoints, include? compares bounds, so 4.99 belongs to the range even though iteration yields integers.
+  previous_digest:
+  - 46cd25cbe8b82990202f21b56c6c03978441a1929859eadd1c5e626d0b9d5c2e
+  - 6e11cb2be4b9e70c38df4fb5ef9d4b7cfda8ff48e55f68da9e37cbcbc7591585
 - key: ruby-015
   categories:
   - Data Types
@@ -476,12 +482,12 @@ questions:
     correct: false
   comment:
 - key: ruby-032
+  removed_category: Ruby 1.9
   categories:
   - Data Types
   - Strings
   - Symbols
-  - Ruby 1.9
-  body: Which expressions involving symbols return @true@?
+  body: Which expressions involving @:abc@ return @true@?
   answers:
   - body: '@:abc == "abc"@'
     correct: false
@@ -489,10 +495,12 @@ questions:
     correct: true
   - body: "@:abc.object_id == :abc.object_id@"
     correct: true
-  - body: "@true.to_sym == true@"
+  - body: "@:abc.to_s == :abc@"
     correct: false
-  comment:
-  previous_digest: ecf2d7a04e82f9c3a9cd3d70b35135f7d6e7ac3aaf4e6d204aaf1189d09d7f59
+  comment: A symbol differs from a string with the same spelling. Repeated occurrences of the same symbol refer to the same object.
+  previous_digest:
+  - ecf2d7a04e82f9c3a9cd3d70b35135f7d6e7ac3aaf4e6d204aaf1189d09d7f59
+  - 2dd28eadce11cb2cb5492a2d24cacb62cc4ae913b0f759b9325e6f2b48c22729
 - key: ruby-033
   categories:
   - Data Types
@@ -603,7 +611,7 @@ questions:
   categories:
   - Data Types
   - Ranges
-  body: "We have given code\r\n@range = (0..9)@Which of the following will return _false_?"
+  body: Given @range = (0..9)@, which expressions return @false@?
   answers:
   - body: "@5.member? range@"
     correct: false
@@ -613,13 +621,22 @@ questions:
     correct: true
   - body: "@range == (0...10)@"
     correct: true
-  comment: There is no method 'member?' for 5:Fixnum (NoMethodError).
+  comment: Calling member? on an Integer raises NoMethodError. The string "5" is outside this numeric range. Range equality compares endpoints and whether the end is excluded.
+  previous_digest: 45105c14ccf497cac44e2168bf7acc7a014370bf453b336aefa37bee00c26e59
+  previous_comment_digest: 55fc33052a9555daee32d86401fd38d1e610ceaf2bc70b16c0dc1b291f692bb1
 - key: ruby-041
   categories:
   - Strings
   - Variables
   - Objects
-  body: "Determine the value of the variable a, b and c after the execution of the following code.\r\n@a = 'ruby'\r\nb = a\r\nb.reverse!\r\nc = b\r\nc.reverse!@"
+  body: |-
+    What are the final values of @a@, @b@ and @c@?
+
+    @a = String.new('ruby')
+    b = a
+    b.reverse!
+    c = b
+    c.reverse!@
   answers:
   - body: "a = 'ruby'\r\nb = 'ybur'\r\nc = 'ruby'"
     correct: false
@@ -629,36 +646,40 @@ questions:
     correct: false
   - body: "a = 'ybur'\r\nb = 'ybur'\r\nc = 'ybur'"
     correct: false
-  comment:
-  previous_digest: b1d7fb0e8331f85765c3657110e58b20312c8803d75c0ee9748f6a228a2dc677
+  comment: All three variables refer to the same mutable string. Reversing it twice restores its original contents.
+  previous_digest:
+  - b1d7fb0e8331f85765c3657110e58b20312c8803d75c0ee9748f6a228a2dc677
+  - 52e754968b849102556e0fb08d3a75cc04eb1b40b6e8ea2bb619e3c6658fe631
 - key: ruby-042
   categories:
   - Procs
-  body: "What will be the output of the following code in each of given cases <em>a, b, c, d</em>?\r\n\r\n@love = Proc.new do |a,b|\r\n  b.reverse!\r\n  puts \"#{a} loves #{b}\"\r\nend@\r\n\r\na)\r\n\r\n@love.call('programmer', 'ybur')@\r\n\r\nb)\r\n\r\n@love.call('programmer', nil)@  \r\n\r\nc)\r\n\r\n@love.call('programmer')@\r\n\r\nd)\r\n\r\n@love.call('programmer', 'ybur', 'avaj')@"
+  body: Given @pair = proc { |a, b| [a, b.upcase] }@, which call raises @NoMethodError@?
   answers:
-  - body: "a) programmer loves ruby\r\nb) programmer loves\r\nc) programmer loves\r\nd) programmer loves ruby"
+  - body: '@pair.call("a", "b")@'
     correct: false
-  - body: "a) programmer loves ruby\r\nb) <i>undefined method `reverse!' for nil:NilClass (NoMethodError)</i>\r\nc) <i>undefined method `reverse!' for nil:NilClass (NoMethodError)</i>\r\nd) programmer loves ruby"
+  - body: '@pair.call("a")@'
     correct: true
-  - body: "a) programmer loves ruby\r\nb) <i>undefined method `reverse!' for nil:NilClass (NoMethodError)</i>\r\nc) <i>wrong number of arguments (1 for 2) (ArgumentError)</i>\r\nd) <i>wrong number of arguments (3 for 2) (ArgumentError)</i>"
+  - body: '@pair.call("a", "b", "c")@'
     correct: false
-  - body: "a) programmer loves ruby\r\nb) programmer loves\r\nc) <i>wrong number of arguments (1 for 2) (ArgumentError)</i>\r\nd) <i>wrong number of arguments (3 for 2) (ArgumentError)</i>"
+  - body: '@pair.call(nil, "b")@'
     correct: false
-  comment:
+  comment: A non-lambda proc ignores extra arguments and fills missing parameters with nil. Calling upcase on nil raises NoMethodError.
+  previous_digest: b3e6f12f3b90de0b2e3e5ae8f82ccf37b7eb41bbd8d0f41a597be7f84bbcaac3
 - key: ruby-043
   categories:
   - Procs
-  body: "What will be the output of the following code in each of given cases <em>a, b, c, d</em>?\r\n\r\n@friendship = lambda do |a,b|\r\n  return \"#{a} likes nobody\" if b.nil?\r\n  \"#{a} likes #{b}\"\r\nend@\r\n\r\na)\r\n\r\n@puts friendship.call('cat', 'dog')@\r\n\r\nb)\r\n\r\n@puts friendship.call('cat', nil)@  \r\n\r\nc)\r\n\r\n@puts friendship.call('cat')@\r\n\r\nd)\r\n\r\n@puts friendship.call('cat', 'dog', 'mouse')@"
+  body: Given @pair = ->(a, b) { [a, b] }@, which call returns @[:cat, nil]@?
   answers:
-  - body: "a) cat likes dog\r\nb) cat likes nobody\r\nc) <i>wrong number of arguments (1 for 2) (ArgumentError)</i>\r\nd) <i>wrong number of arguments (3 for 2) (ArgumentError)</i>"
+  - body: "@pair.call(:cat, nil)@"
     correct: true
-  - body: "a) cat likes dog\r\nb) <i>wrong number of arguments (1 for 2) (ArgumentError)</i>\r\nc) <i>wrong number of arguments (1 for 2) (ArgumentError)</i>\r\nd) <i>wrong number of arguments (3 for 2) (ArgumentError)</i>"
+  - body: "@pair.call(:cat)@"
     correct: false
-  - body: "a) cat likes dog\r\nb) cat likes nobody\r\nc) cat likes nobody\r\nd) cat likes dog"
+  - body: "@pair.call(:cat, nil, :dog)@"
     correct: false
-  - body: "a) cat likes dog\r\nb) cat likes nobody\r\nc) <i>wrong number of arguments (1 for 2) (ArgumentError)</i>\r\nd) cat likes dog"
+  - body: "@pair.call([:cat, nil])@"
     correct: false
-  comment:
+  comment: A lambda checks argument count. Passing nil explicitly supplies the required second argument.
+  previous_digest: d6aabe4b871c1554c48490a62e3406ef4c3a75b45bf4bbedf32eab8b33407a61
 - key: ruby-044
   categories:
   - Procs
@@ -1588,3 +1609,129 @@ questions:
   - body: "@:ok@"
     correct: true
   comment: Conversion succeeds, so the else clause runs and supplies the result.
+- key: ruby-101
+  minimum_ruby: "4.1"
+  categories:
+  - Numbers
+  body: |-
+    What does this Ruby expression return?
+
+    @0b101101.bit_count@
+  answers:
+  - body: "@3@"
+    correct: false
+  - body: "@4@"
+    correct: true
+  - body: "@6@"
+    correct: false
+  - body: "@45@"
+    correct: false
+  comment: The binary literal has six digits. Only the four set bits contribute to bit_count.
+- key: ruby-102
+  minimum_ruby: "4.1"
+  categories:
+  - Arrays
+  body: |-
+    What does this Ruby expression return?
+
+    @%w[a b a c a].index('a', offset: 1)@
+  answers:
+  - body: "@0@"
+    correct: false
+  - body: "@1@"
+    correct: false
+  - body: "@4@"
+    correct: false
+  - body: "@2@"
+    correct: true
+  comment: The search skips index 0 and returns the original index of the next match.
+- key: ruby-103
+  minimum_ruby: "4.1"
+  categories:
+  - Ranges
+  body: |-
+    What does this Ruby expression return?
+
+    @(-3..8).clamp(0, 5)@
+  answers:
+  - body: "@0..5@"
+    correct: true
+  - body: "@0...5@"
+    correct: false
+  - body: "@-3..5@"
+    correct: false
+  - body: "@0..8@"
+    correct: false
+  comment: Range#clamp moves both endpoints inside the bounds and preserves the inclusive end.
+- key: ruby-104
+  minimum_ruby: "4.1"
+  categories:
+  - Symbols
+  body: |-
+    What does this Ruby expression return?
+
+    @[:ruby.to_s.class, :ruby.to_s.frozen?]@
+  answers:
+  - body: "@[Symbol, true]@"
+    correct: false
+  - body: "@[String, false]@"
+    correct: false
+  - body: "@[String, true]@"
+    correct: true
+  - body: "@[Symbol, false]@"
+    correct: false
+  comment: In Ruby 4.1, Symbol#to_s returns a frozen String. Use dup if you need to modify it.
+- key: ruby-105
+  minimum_ruby: "4.1"
+  categories:
+  - Methods
+  body: |-
+    What does this Ruby expression return?
+
+    @def total(a, b,); a + b; end; total(3, 5)@
+  answers:
+  - body: "@3@"
+    correct: false
+  - body: "@8@"
+    correct: true
+  - body: "@[3, 5]@"
+    correct: false
+  - body: "@SyntaxError@"
+    correct: false
+  comment: Ruby 4.1 allows a trailing comma in a method parameter list. The method still takes two arguments.
+- key: ruby-106
+  minimum_ruby: "4.1"
+  categories:
+  - Methods
+  body: |-
+    What does this Ruby expression return?
+
+    @def label(&nil); :ok; end; begin; label { :block }; rescue ArgumentError; :rejected; end@
+  answers:
+  - body: "@:ok@"
+    correct: false
+  - body: "@:block@"
+    correct: false
+  - body: "@nil@"
+    correct: false
+  - body: "@:rejected@"
+    correct: true
+  comment: The &nil parameter rejects a supplied block. The call raises ArgumentError before the method body runs.
+- key: ruby-107
+  minimum_ruby: "4.1"
+  categories:
+  - Iterators
+  body: |-
+    What does this Ruby expression return?
+
+    @seen = []; (1..5).lazy.tap_each { seen << it }.take(2).force; seen@
+  answers:
+  - body: "@[1, 2]@"
+    correct: true
+  - body: "@[]@"
+    correct: false
+  - body: "@[1, 2, 3]@"
+    correct: false
+  - body: "@[1, 2, 3, 4, 5]@"
+    correct: false
+  comment: tap_each runs the block as elements are requested. Forcing take(2) requests only the first two elements.

@@ -20,8 +20,8 @@ Open [the exam simulator](http://localhost:3000).
 
 ## Question bank
 
-`db/questions.yml` contains 100 questions (58 historical and 42 Ruby exercises).
-Some historical questions target older Ruby versions. The SQL dump is archival.
+`db/questions.yml` contains 107 questions targeting Ruby 4.1, including 49
+expression exercises. The SQL dump is archival.
 A fresh database loads the bank during setup. To extend an existing database, run
 
 ```sh
@@ -38,8 +38,11 @@ Update the expected counts in the bank tests when expanding the collection.
 The importer adds missing keys in a transaction. It links older records by
 prompt and answer texts regardless of order. Previously edited texts may
 prevent a match on the first import. Corrections with a `previous_digest` apply only when the stored prompt,
-ordered answers and correctness flags match the previous version. The importer
-keeps question and answer IDs, comments and activation settings intact. Edit existing records in the admin panel and mirror
+ordered answers and correctness flags match a listed previous version.
+Use a list of digests for multiple revisions. Corrections can remove an obsolete
+category with `removed_category` and fill missing explanations. A stored comment
+is replaced only when its SHA-256 matches `previous_comment_digest`.
+The importer keeps question and answer IDs and activation settings intact. Edit existing records in the admin panel and mirror
 shared corrections in YAML for fresh installs. Deactivate unwanted questions
 to keep them disabled across imports. Deleted bank entries return on reseeding.
 
@@ -58,7 +61,9 @@ bin/rails zeitwerk:check
 ```
 
 Review new Ruby expressions before testing. The bank test runs expression
-examples from the repository in a Ruby subprocess.
+examples from the repository in a Ruby subprocess. By default it uses the app
+interpreter and skips examples requiring a newer `minimum_ruby`. To verify all
+examples, run `BANK_RUBY=/path/to/ruby-4.1/bin/ruby bin/rails test`.
 
 Keep the test database separate from development and production.
 
